@@ -53,7 +53,9 @@ class ExamScoreScreen extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed('examResults');
+                },
                 child: const Text('Show results'),
               ),
             ),

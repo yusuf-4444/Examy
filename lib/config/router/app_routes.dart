@@ -6,4 +6,5 @@ class AppRoutes {
   static const String resetPassword = '/reset-password';
   static const String examQuestions = '/exam-questions';
   static const String examScore = '/exam-score';
+  static const String examResults = '/exam-results';
 }

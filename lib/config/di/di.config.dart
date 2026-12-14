@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:hive_ce/hive_ce.dart' as _i1055;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/forget_password/api/api_client/api_client.dart'
@@ -81,6 +82,8 @@ import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase
     as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
+import '../../features/exam/exam_results/data/models/exam_result_hive_model.dart'
+    as _i166;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
@@ -228,6 +231,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i334.ExamQuestionsViewModel(
         gh<_i476.ExamQuestionsUsecase>(),
         gh<_i533.CheckAnswersUsecase>(),
+        gh<_i1055.Box<_i166.ExamResultHiveModel>>(),
       ),
     );
     return this;

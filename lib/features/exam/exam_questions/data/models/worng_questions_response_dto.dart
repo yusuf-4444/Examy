@@ -1,6 +1,9 @@
 import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_result_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'worng_questions_response_dto.g.dart';
+
+@JsonSerializable()
 class WrongQuestionsDto {
   WrongQuestionsDto({
     @JsonKey(name: "QID") required this.id,
@@ -15,12 +18,7 @@ class WrongQuestionsDto {
   final String correctAnswer;
 
   factory WrongQuestionsDto.fromJson(Map<String, dynamic> json) =>
-      WrongQuestionsDto(
-        id: json["QID"],
-        question: json["Question"],
-        inCorrectAnswer: json["inCorrectAnswer"],
-        correctAnswer: json["correctAnswer"],
-      );
+      _$WrongQuestionsDtoFromJson(json);
 
   WrongQuestions toDomain() {
     return WrongQuestions(
