@@ -77,8 +77,8 @@ class ExamResultHiveModel extends HiveObject {
 
     return ExamResultHiveModel(
       examId: examId,
-      examTitle: '',
-      subjectName: '',
+      examTitle: questions.first.titleName ?? '',
+      subjectName: questions.first.subjectTitle ?? '',
       durationMinutes: durationMinutes,
       correct: result.correct,
       wrong: result.wrong,

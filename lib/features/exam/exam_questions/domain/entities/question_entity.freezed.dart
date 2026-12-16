@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$QuestionEntity {
 
- String get id; String get text; QuestionType get type; List<AnswerEntity> get answers;
+ String get id; String get text; QuestionType get type; List<AnswerEntity> get answers; String? get titleName; String? get subjectTitle;
 /// Create a copy of QuestionEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $QuestionEntityCopyWith<QuestionEntity> get copyWith => _$QuestionEntityCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as QuestionEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.answers, _this.answers));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuestionEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.answers, _this.answers)&&(identical(other.titleName, _this.titleName) || other.titleName == _this.titleName)&&(identical(other.subjectTitle, _this.subjectTitle) || other.subjectTitle == _this.subjectTitle));
 }
 
 
 @override
 int get hashCode {
   final _this = this as QuestionEntity;
-  return Object.hash(runtimeType,_this.id,_this.text,_this.type,const DeepCollectionEquality().hash(_this.answers));
+  return Object.hash(runtimeType,_this.id,_this.text,_this.type,const DeepCollectionEquality().hash(_this.answers),_this.titleName,_this.subjectTitle);
 }
 
 @override
 String toString() {
   final _this = this as QuestionEntity;
-  return 'QuestionEntity(id: ${_this.id}, text: ${_this.text}, type: ${_this.type}, answers: ${_this.answers})';
+  return 'QuestionEntity(id: ${_this.id}, text: ${_this.text}, type: ${_this.type}, answers: ${_this.answers}, titleName: ${_this.titleName}, subjectTitle: ${_this.subjectTitle})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $QuestionEntityCopyWith<$Res>  {
   factory $QuestionEntityCopyWith(QuestionEntity value, $Res Function(QuestionEntity) _then) = _$QuestionEntityCopyWithImpl;
 @useResult
 $Res call({
- String id, String text, QuestionType type, List<AnswerEntity> answers
+ String id, String text, QuestionType type, List<AnswerEntity> answers, String? titleName, String? subjectTitle
 });
 
 
@@ -68,13 +68,15 @@ class _$QuestionEntityCopyWithImpl<$Res>
 
 /// Create a copy of QuestionEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? type = null,Object? answers = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? type = null,Object? answers = null,Object? titleName = freezed,Object? subjectTitle = freezed,}) {
   return _then(QuestionEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as QuestionType,answers: null == answers ? _self.answers : answers // ignore: cast_nullable_to_non_nullable
-as List<AnswerEntity>,
+as List<AnswerEntity>,titleName: freezed == titleName ? _self.titleName : titleName // ignore: cast_nullable_to_non_nullable
+as String?,subjectTitle: freezed == subjectTitle ? _self.subjectTitle : subjectTitle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers,  String? titleName,  String? subjectTitle)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuestionEntity() when $default != null:
-return $default(_that.id,_that.text,_that.type,_that.answers);case _:
+return $default(_that.id,_that.text,_that.type,_that.answers,_that.titleName,_that.subjectTitle);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.id,_that.text,_that.type,_that.answers);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers,  String? titleName,  String? subjectTitle)  $default,) {final _that = this;
 switch (_that) {
 case _QuestionEntity():
-return $default(_that.id,_that.text,_that.type,_that.answers);case _:
+return $default(_that.id,_that.text,_that.type,_that.answers,_that.titleName,_that.subjectTitle);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.id,_that.text,_that.type,_that.answers);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String text,  QuestionType type,  List<AnswerEntity> answers,  String? titleName,  String? subjectTitle)?  $default,) {final _that = this;
 switch (_that) {
 case _QuestionEntity() when $default != null:
-return $default(_that.id,_that.text,_that.type,_that.answers);case _:
+return $default(_that.id,_that.text,_that.type,_that.answers,_that.titleName,_that.subjectTitle);case _:
   return null;
 
 }
@@ -215,7 +217,7 @@ return $default(_that.id,_that.text,_that.type,_that.answers);case _:
 
 
 class _QuestionEntity implements QuestionEntity {
-  const _QuestionEntity({required this.id, required this.text, required this.type, required  List<AnswerEntity> answers}): _answers = answers;
+  const _QuestionEntity({required this.id, required this.text, required this.type, required  List<AnswerEntity> answers, this.titleName, this.subjectTitle}): _answers = answers;
   
 
 @override final  String id;
@@ -228,6 +230,8 @@ class _QuestionEntity implements QuestionEntity {
   return EqualUnmodifiableListView(_answers);
 }
 
+@override final  String? titleName;
+@override final  String? subjectTitle;
 
 /// Create a copy of QuestionEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +243,18 @@ _$QuestionEntityCopyWith<_QuestionEntity> get copyWith => __$QuestionEntityCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.answers, _answers));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuestionEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.answers, _answers)&&(identical(other.titleName, titleName) || other.titleName == titleName)&&(identical(other.subjectTitle, subjectTitle) || other.subjectTitle == subjectTitle));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,text,type,const DeepCollectionEquality().hash(_answers));
+    return Object.hash(runtimeType,id,text,type,const DeepCollectionEquality().hash(_answers),titleName,subjectTitle);
 }
 
 @override
 String toString() {
-    return 'QuestionEntity(id: $id, text: $text, type: $type, answers: $answers)';
+    return 'QuestionEntity(id: $id, text: $text, type: $type, answers: $answers, titleName: $titleName, subjectTitle: $subjectTitle)';
 }
 
 
@@ -261,7 +265,7 @@ abstract mixin class _$QuestionEntityCopyWith<$Res> implements $QuestionEntityCo
   factory _$QuestionEntityCopyWith(_QuestionEntity value, $Res Function(_QuestionEntity) _then) = __$QuestionEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String text, QuestionType type, List<AnswerEntity> answers
+ String id, String text, QuestionType type, List<AnswerEntity> answers, String? titleName, String? subjectTitle
 });
 
 
@@ -278,13 +282,15 @@ class __$QuestionEntityCopyWithImpl<$Res>
 
 /// Create a copy of QuestionEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = null,Object? type = null,Object? answers = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? text = null,Object? type = null,Object? answers = null,Object? titleName = freezed,Object? subjectTitle = freezed,}) {
   return _then(_QuestionEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as QuestionType,answers: null == answers ? _self._answers : answers // ignore: cast_nullable_to_non_nullable
-as List<AnswerEntity>,
+as List<AnswerEntity>,titleName: freezed == titleName ? _self.titleName : titleName // ignore: cast_nullable_to_non_nullable
+as String?,subjectTitle: freezed == subjectTitle ? _self.subjectTitle : subjectTitle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

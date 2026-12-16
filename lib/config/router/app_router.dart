@@ -14,7 +14,7 @@ import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_scor
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
-import 'package:examy_app/features/exam/exam_results/presentation/screens/exam_results_screen.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/screens/exam_answers_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -107,7 +107,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.examResults,
       name: 'examResults',
-      builder: (context, state) => const ExamResultsScreen(),
+      builder: (context, state) => const ExamAnswersScreen(),
     ),
   ],
 

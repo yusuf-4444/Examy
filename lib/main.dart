@@ -17,10 +17,6 @@ void main() async {
 }
 
 Future<void> _restoreSession() async {
-  await getIt<TokenService>().saveToken(
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDJkN2UyMjQ4OGZlNjhjZTlkMWYxNyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk1ODc1NzkwfQ.F2ZG1E2ErNl1eItK3xg2wxbT07pkbIT6qv0hyyJUp9M',
-  );
-
   final token = await getIt<TokenService>().getToken();
   if (token != null && token.isNotEmpty) {
     getIt<AuthInterceptor>().setToken(token);

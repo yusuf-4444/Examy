@@ -24,6 +24,21 @@ class ExamResultsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Gap(24.h),
+                  if (result.examTitle.isNotEmpty) ...[
+                    Text(
+                      result.examTitle,
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge,
+                    ),
+                    Gap(4.h),
+                  ],
+                  if (result.subjectName.isNotEmpty)
+                    Text(
+                      result.subjectName,
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodyMedium,
+                    ),
+                  Gap(24.h),
                   Text(
                     '${result.percentage.toStringAsFixed(0)}%',
                     textAlign: TextAlign.center,
