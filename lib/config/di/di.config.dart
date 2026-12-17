@@ -95,6 +95,12 @@ import '../../features/home/data/repo/exams_repo_impl.dart' as _i555;
 import '../../features/home/data/repo/subjects_repo_impl.dart' as _i64;
 import '../../features/home/domain/repo/exams_repo.dart' as _i768;
 import '../../features/home/domain/repo/subjects_repo.dart' as _i715;
+import '../../features/home/domain/usecase/get_exams_usecase.dart' as _i97;
+import '../../features/home/domain/usecase/get_subjects_usecase.dart' as _i1011;
+import '../../features/home/presentation/exams_cubit/exams_view_model.dart'
+    as _i362;
+import '../../features/home/presentation/subjects_cubit/subjects_view_model.dart'
+    as _i263;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
@@ -194,6 +200,9 @@ extension GetItInjectableX on _i174.GetIt {
         authInterceptor: gh<_i815.AuthInterceptor>(),
       ),
     );
+    gh.factory<_i97.GetExamsUsecase>(
+      () => _i97.GetExamsUsecase(gh<_i768.ExamsRepo>()),
+    );
     gh.factory<_i305.SignInRepo>(
       () => _i218.SignInRepoImpl(
         remoteDataSource: gh<_i820.SignInRemoteDataSource>(),
@@ -218,6 +227,9 @@ extension GetItInjectableX on _i174.GetIt {
         resetPasswordUsecase: gh<_i383.ResetPasswordUsecase>(),
       ),
     );
+    gh.factory<_i1011.GetSubjectsUsecase>(
+      () => _i1011.GetSubjectsUsecase(subjectsRepo: gh<_i715.SubjectsRepo>()),
+    );
     gh.factory<_i930.ForgetPasswordUsecase>(
       () => _i930.ForgetPasswordUsecase(
         forgetPasswordRepo: gh<_i484.ForgetPasswordRepo>(),
@@ -235,6 +247,12 @@ extension GetItInjectableX on _i174.GetIt {
             gh<_i309.ExamQuestionsRemoteDataSource>(),
         checkAnswersRemoteDataSource: gh<_i475.CheckAnswersRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i263.SubjectsViewModel>(
+      () => _i263.SubjectsViewModel(gh<_i1011.GetSubjectsUsecase>()),
+    );
+    gh.factory<_i362.ExamsViewModel>(
+      () => _i362.ExamsViewModel(gh<_i97.GetExamsUsecase>()),
     );
     gh.factory<_i775.SignUpUsecase>(
       () => _i775.SignUpUsecase(signUpRepo: gh<_i871.SignUpRepo>()),
