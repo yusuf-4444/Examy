@@ -6,33 +6,34 @@ import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset
 import 'package:examy_app/features/auth/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_code_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_password_screen.dart';
-import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/screens/sign_in_screen.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
+import 'package:examy_app/features/home/domain/entities/subject_entity.dart';
+import 'package:examy_app/features/home/presentation/exams_cubit/exams_view_model.dart';
+import 'package:examy_app/features/home/presentation/screens/exam_start_screen.dart';
+import 'package:examy_app/features/home/presentation/screens/exams_screen.dart';
+import 'package:examy_app/features/home/presentation/screens/home_screen.dart';
+import 'package:examy_app/features/home/presentation/subjects_cubit/subjects_view_model.dart';
+import 'package:examy_app/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '${AppRoutes.examQuestions}/69d980147c82914570305df7',
+  initialLocation: AppRoutes.splash,
   debugLogDiagnostics: true,
   routes: [
-    // GoRoute(
-    //   path: '/login',
-    //   name: 'login',
-    //   builder: (context, state) => const LoginScreen(),
-    // ),
-    // GoRoute(
-    //   path: '/',
-    //   name: 'home',
-    //   builder: (context, state) => const HomeScreen(),
-    // ),
-
+    GoRoute(
+      path: AppRoutes.splash,
+      name: 'splash',
+      builder: (context, state) => const SplashScreen(),
+    ),
     GoRoute(
       path: AppRoutes.signIn,
       name: 'signIn',
@@ -57,6 +58,7 @@ final GoRouter appRouter = GoRouter(
         child: const ForgetPasswordScreen(),
       ),
     ),
+
     GoRoute(
       path: AppRoutes.emailVerification,
       name: 'emailVerification',
@@ -79,6 +81,35 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
+    GoRoute(
+      path: AppRoutes.home,
+      name: 'home',
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<SubjectsViewModel>()..getSubjects(),
+        child: const HomeScreen(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.exams,
+      name: 'exams',
+      builder: (context, state) {
+        final subject = state.extra as SubjectEntity?;
+        return BlocProvider(
+          create: (context) {
+            final viewModel = getIt<ExamsViewModel>();
+            if (subject != null) viewModel.getExams(subject);
+            return viewModel;
+          },
+          child: const ExamsScreen(),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.examStart,
+      name: 'examStart',
+      builder: (context, state) => const ExamStartScreen(),
+    ),
+
     GoRoute(
       path: '${AppRoutes.examQuestions}/:examId',
       name: 'examQuestions',
