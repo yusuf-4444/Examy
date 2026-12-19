@@ -33,4 +33,8 @@ class SubjectsViewModel extends Cubit<SubjectsState> {
         );
     }
   }
+
+  void search(String value) {
+    emit(state.copyWith(query: value));
+  }
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SubjectsState {
 
- BaseState<List<SubjectEntity>> get subjectsState;
+ BaseState<List<SubjectEntity>> get subjectsState; String get query;
 /// Create a copy of SubjectsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $SubjectsStateCopyWith<SubjectsState> get copyWith => _$SubjectsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as SubjectsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubjectsState&&(identical(other.subjectsState, _this.subjectsState) || other.subjectsState == _this.subjectsState));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubjectsState&&(identical(other.subjectsState, _this.subjectsState) || other.subjectsState == _this.subjectsState)&&(identical(other.query, _this.query) || other.query == _this.query));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SubjectsState;
-  return Object.hash(runtimeType,_this.subjectsState);
+  return Object.hash(runtimeType,_this.subjectsState,_this.query);
 }
 
 @override
 String toString() {
   final _this = this as SubjectsState;
-  return 'SubjectsState(subjectsState: ${_this.subjectsState})';
+  return 'SubjectsState(subjectsState: ${_this.subjectsState}, query: ${_this.query})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $SubjectsStateCopyWith<$Res>  {
   factory $SubjectsStateCopyWith(SubjectsState value, $Res Function(SubjectsState) _then) = _$SubjectsStateCopyWithImpl;
 @useResult
 $Res call({
- BaseState<List<SubjectEntity>> subjectsState
+ BaseState<List<SubjectEntity>> subjectsState, String query
 });
 
 
@@ -68,10 +68,11 @@ class _$SubjectsStateCopyWithImpl<$Res>
 
 /// Create a copy of SubjectsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? subjectsState = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? subjectsState = null,Object? query = null,}) {
   return _then(SubjectsState(
 subjectsState: null == subjectsState ? _self.subjectsState : subjectsState // ignore: cast_nullable_to_non_nullable
-as BaseState<List<SubjectEntity>>,
+as BaseState<List<SubjectEntity>>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -156,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BaseState<List<SubjectEntity>> subjectsState)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BaseState<List<SubjectEntity>> subjectsState,  String query)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SubjectsState() when $default != null:
-return $default(_that.subjectsState);case _:
+return $default(_that.subjectsState,_that.query);case _:
   return orElse();
 
 }
@@ -177,10 +178,10 @@ return $default(_that.subjectsState);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BaseState<List<SubjectEntity>> subjectsState)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BaseState<List<SubjectEntity>> subjectsState,  String query)  $default,) {final _that = this;
 switch (_that) {
 case _SubjectsState():
-return $default(_that.subjectsState);case _:
+return $default(_that.subjectsState,_that.query);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +198,10 @@ return $default(_that.subjectsState);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BaseState<List<SubjectEntity>> subjectsState)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BaseState<List<SubjectEntity>> subjectsState,  String query)?  $default,) {final _that = this;
 switch (_that) {
 case _SubjectsState() when $default != null:
-return $default(_that.subjectsState);case _:
+return $default(_that.subjectsState,_that.query);case _:
   return null;
 
 }
@@ -212,10 +213,11 @@ return $default(_that.subjectsState);case _:
 
 
 class _SubjectsState extends SubjectsState {
-  const _SubjectsState({this.subjectsState = const BaseState<List<SubjectEntity>>()}): super._();
+  const _SubjectsState({this.subjectsState = const BaseState<List<SubjectEntity>>(), this.query = ""}): super._();
   
 
 @override@JsonKey() final  BaseState<List<SubjectEntity>> subjectsState;
+@override@JsonKey() final  String query;
 
 /// Create a copy of SubjectsState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,18 +229,18 @@ _$SubjectsStateCopyWith<_SubjectsState> get copyWith => __$SubjectsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubjectsState&&(identical(other.subjectsState, subjectsState) || other.subjectsState == subjectsState));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubjectsState&&(identical(other.subjectsState, subjectsState) || other.subjectsState == subjectsState)&&(identical(other.query, query) || other.query == query));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,subjectsState);
+    return Object.hash(runtimeType,subjectsState,query);
 }
 
 @override
 String toString() {
-    return 'SubjectsState(subjectsState: $subjectsState)';
+    return 'SubjectsState(subjectsState: $subjectsState, query: $query)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$SubjectsStateCopyWith<$Res> implements $SubjectsStateCopy
   factory _$SubjectsStateCopyWith(_SubjectsState value, $Res Function(_SubjectsState) _then) = __$SubjectsStateCopyWithImpl;
 @override @useResult
 $Res call({
- BaseState<List<SubjectEntity>> subjectsState
+ BaseState<List<SubjectEntity>> subjectsState, String query
 });
 
 
@@ -266,10 +268,11 @@ class __$SubjectsStateCopyWithImpl<$Res>
 
 /// Create a copy of SubjectsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? subjectsState = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? subjectsState = null,Object? query = null,}) {
   return _then(_SubjectsState(
 subjectsState: null == subjectsState ? _self.subjectsState : subjectsState // ignore: cast_nullable_to_non_nullable
-as BaseState<List<SubjectEntity>>,
+as BaseState<List<SubjectEntity>>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

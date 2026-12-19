@@ -50,8 +50,6 @@ class AppStrings {
   static const String examQuestionsCountText = 'Questions';
   static const String examDurationText = 'Minutes';
   static const String submit = 'Submit';
-
-  // Sign in / Sign up
   static const String login = 'Login';
   static const String loginSubtitle =
       'Please enter your email and password to continue';
@@ -72,4 +70,30 @@ class AppStrings {
   static const String rememberMe = 'Remember me';
   static const String dontHaveAccount = "Don't have an account?";
   static const String alreadyHaveAccount = 'Already have an account?';
+  static const String homeTitle = 'Survey';
+  static const String search = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  static const String noSubjects = 'No subjects yet';
+  static const String noSearchResult = 'No subject matches your search';
+  static const String exams = 'Exams';
+  static const String questionUnit = 'Question';
+  static const String minutesUnit = 'Minutes';
+  static const String noExams = 'No exams for this subject yet';
+  static const String missingSubject = 'Open a subject from the home screen';
+  static const String instructions = 'Instructions';
+  static const String start = 'Start';
+  static const String missingExam = 'Open an exam from the list first';
+  static const String explore = 'Explore';
+  static const String result = 'Result';
+  static const String profile = 'Profile';
+  static const String retry = 'Retry';
+  static const String examsTitle = 'Exams';
+  static const String instructions1 =
+      'Read each question carefully before you choose an answer.';
+  static const String instructions2 =
+      'You can move between questions and change your answer before you submit.';
+  static const String instructions3 =
+      'The timer starts as soon as you press Start.';
+  static const String instructions4 =
+      'The exam is submitted automatically when the time is up.';
 }

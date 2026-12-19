@@ -11,7 +11,9 @@ abstract class SubjectsState with _$SubjectsState {
   const factory SubjectsState({
     @Default(BaseState<List<SubjectEntity>>())
     BaseState<List<SubjectEntity>> subjectsState,
+    @Default("") String query,
   }) = _SubjectsState;
 
   List<SubjectEntity> get subjects => subjectsState.data ?? [];
+
 }
