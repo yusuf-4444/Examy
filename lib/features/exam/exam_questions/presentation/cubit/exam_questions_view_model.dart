@@ -13,7 +13,6 @@ import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_q
 import 'package:examy_app/features/exam/exam_results/data/models/exam_result_hive_model.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:injectable/injectable.dart';
-import 'package:material_ui/material_ui.dart';
 
 @Injectable()
 class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {

@@ -72,4 +72,5 @@ class AppStrings {
   static const String rememberMe = 'Remember me';
   static const String dontHaveAccount = "Don't have an account?";
   static const String alreadyHaveAccount = 'Already have an account?';
+  static const String noResultsYet = 'No results yet';
 }
