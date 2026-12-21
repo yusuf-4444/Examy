@@ -5,6 +5,9 @@ abstract class AppEndpoints {
   static const String resetPasswordEndpoint = '/api/v1/auth/resetPassword';
   static const String signInEndpoint = '/api/v1/auth/signin';
   static const String signUpEndpoint = '/api/v1/auth/signup';
+  static const String profileDataEndpoint = '/api/v1/auth/profileData';
+  static const String editProfileEndpoint = '/api/v1/auth/editProfile';
+  static const String changePasswordEndpoint = '/api/v1/auth/changePassword';
   static const String genericErrorMsg =
       'Something went wrong. Please try again later.';
   static const String examQuestionsEndpoint = '/api/v1/questions';

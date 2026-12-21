@@ -30,6 +30,20 @@ class AppStrings {
   static const String passwordResetEmailSent = 'Password reset email sent';
   static const String codeVerified = 'Code verified';
   static const String passwordResetSuccess = 'Password reset successfully';
+  static const String passwordChangeSuccessMessage =
+      'Password changed successfully';
+  static const String noProfileChangesMessage = 'No profile changes to save';
+  static const String invalidFormMessage = 'Please correct the form errors';
+  static const String profileUpdateSuccessMessage =
+      'Profile updated successfully';
+  static const String currentPasswordHint = 'Enter your current password';
+  static const String currentPasswordLabel = 'Current password';
+  static const String newPasswordHint = 'Enter your new password';
+  static const String newPasswordLabel = 'New password';
+  static const String confirmNewPasswordHint = 'Confirm your new password';
+  static const String confirmNewPasswordLabel = 'Confirm new password';
+  static const String update = 'Update';
+  static const String change = 'Change';
   static const String codeSent = 'Code sent';
   static const String resendCode = 'Resend code';
   static const String verifyCode = 'Verify code';

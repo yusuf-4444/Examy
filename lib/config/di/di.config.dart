@@ -81,6 +81,23 @@ import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase
     as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
+import '../../features/profile_tap/api/api_client/profile_api_client.dart'
+    as _i745;
+import '../../features/profile_tap/api/data_srource/remote_datasource/profile_remote_datasource_impl.dart'
+    as _i631;
+import '../../features/profile_tap/data/data_source/profile_remote_data_source/profile_remote_data_source_contract.dart'
+    as _i298;
+import '../../features/profile_tap/data/repos/profile_repo_impl.dart' as _i19;
+import '../../features/profile_tap/domain/repos/profile_repo_contract.dart'
+    as _i306;
+import '../../features/profile_tap/domain/use_cases/change_passowrd_usecase.dart'
+    as _i69;
+import '../../features/profile_tap/domain/use_cases/get_user_info_usecase.dart'
+    as _i816;
+import '../../features/profile_tap/domain/use_cases/update_user_info_use_case.dart'
+    as _i457;
+import '../../features/profile_tap/presentation/view_models/profile_cubit/profile_cubit.dart'
+    as _i44;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
@@ -121,6 +138,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i891.ExamQuestionsApiClient>(
       () => _i891.ExamQuestionsApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i745.ProfileApiClient>(
+      () => _i745.ProfileApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i37.SignInApiClient>(
       () => _i37.SignInApiClient(gh<_i361.Dio>()),
     );
@@ -136,6 +156,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i261.CheckAnswersRemoteDataSourceImpl(
         examQuestionsApiClient: gh<_i891.ExamQuestionsApiClient>(),
       ),
+    );
+    gh.factory<_i298.ProfileRemoteDataSourceContract>(
+      () => _i631.ProfileRemoteDatasourceImpl(gh<_i745.ProfileApiClient>()),
     );
     gh.lazySingleton<_i951.ForgetPasswordRemoteDataSource>(
       () => _i159.ForgetPasswordRemoteDataSourceImpl(
@@ -177,6 +200,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i891.ExamQuestionsApiClient>(),
       ),
     );
+    gh.factory<_i306.ProfileRepoContract>(
+      () => _i19.ProfileRepoImpl(
+        gh<_i298.ProfileRemoteDataSourceContract>(),
+        gh<_i227.TokenService>(),
+        gh<_i815.AuthInterceptor>(),
+      ),
+    );
     gh.factory<_i467.ResetCodeUsecase>(
       () =>
           _i467.ResetCodeUsecase(resetCodeRepo: gh<_i484.ForgetPasswordRepo>()),
@@ -195,6 +225,22 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i425.ResetCodeViewModel(
         gh<_i467.ResetCodeUsecase>(),
         gh<_i930.ForgetPasswordUsecase>(),
+      ),
+    );
+    gh.factory<_i69.ChangePassowrdUsecase>(
+      () => _i69.ChangePassowrdUsecase(gh<_i306.ProfileRepoContract>()),
+    );
+    gh.factory<_i816.GetUserInfoUsecase>(
+      () => _i816.GetUserInfoUsecase(gh<_i306.ProfileRepoContract>()),
+    );
+    gh.factory<_i457.UpdateUserInfoUsecase>(
+      () => _i457.UpdateUserInfoUsecase(gh<_i306.ProfileRepoContract>()),
+    );
+    gh.factory<_i44.ProfileCubit>(
+      () => _i44.ProfileCubit(
+        gh<_i69.ChangePassowrdUsecase>(),
+        gh<_i816.GetUserInfoUsecase>(),
+        gh<_i457.UpdateUserInfoUsecase>(),
       ),
     );
     gh.lazySingleton<_i409.ExamQuestionsRepo>(

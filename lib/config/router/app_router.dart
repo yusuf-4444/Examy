@@ -10,6 +10,8 @@ import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_scor
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
+import 'package:examy_app/features/profile_tap/presentation/views/profile_view.dart';
+import 'package:examy_app/features/profile_tap/presentation/views/change_password_view.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/screens/sign_in_screen.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart';
@@ -19,7 +21,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '${AppRoutes.examQuestions}/69d980147c82914570305df7',
+  initialLocation: AppRoutes.profile,
   debugLogDiagnostics: true,
   routes: [
     // GoRoute(
@@ -78,6 +80,16 @@ final GoRouter appRouter = GoRouter(
           child: ResetPasswordScreen(email: email),
         );
       },
+    ),
+    GoRoute(
+      path: AppRoutes.changePassword,
+      name: 'changePassword',
+      builder: (context, state) => const ChangePasswordView(),
+    ),
+    GoRoute(
+      path: AppRoutes.profile,
+      name: 'profile',
+      builder: (context, state) => const ProfileView(),
     ),
     GoRoute(
       path: '${AppRoutes.examQuestions}/:examId',
