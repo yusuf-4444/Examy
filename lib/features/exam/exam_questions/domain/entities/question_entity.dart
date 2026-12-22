@@ -12,5 +12,7 @@ abstract class QuestionEntity with _$QuestionEntity {
     required String text,
     required QuestionType type,
     required List<AnswerEntity> answers,
+    String? titleName,
+    String? subjectTitle,
   }) = _QuestionEntity;
 }

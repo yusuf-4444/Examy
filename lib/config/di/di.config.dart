@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:hive_ce_flutter/hive_flutter.dart' as _i919;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/forget_password/api/api_client/api_client.dart'
@@ -54,7 +55,7 @@ import '../../features/auth/sign_up/api/api_client/sign_up_api_client.dart'
 import '../../features/auth/sign_up/api/data_source/sign_up_remote_data_source_impl.dart'
     as _i766;
 import '../../features/auth/sign_up/data/data_source/sign_up_remote_data_source.dart'
-    as _i28;
+    as _i29;
 import '../../features/auth/sign_up/data/repo/sign_up_repo_impl.dart' as _i150;
 import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
 import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
@@ -81,6 +82,40 @@ import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase
     as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
+import '../../features/exam/exam_results/data/data_source.dart/exam_results_local_data_source.dart'
+    as _i700;
+import '../../features/exam/exam_results/data/data_source.dart/exam_results_local_data_source_impl.dart'
+    as _i203;
+import '../../features/exam/exam_results/data/models/exam_result_hive_model.dart'
+    as _i166;
+import '../../features/exam/exam_results/data/repo/exam_results_repo_impl.dart'
+    as _i331;
+import '../../features/exam/exam_results/domain/repo/exam_results_repo.dart'
+    as _i28;
+import '../../features/exam/exam_results/domain/usecase/exam_results_usecae.dart'
+    as _i583;
+import '../../features/exam/exam_results/presentation/cubit/results_view_model.dart'
+    as _i706;
+import '../../features/home/api/api_client/exams_api_client.dart' as _i834;
+import '../../features/home/api/api_client/subjects_api_client.dart' as _i349;
+import '../../features/home/api/data_source/exams_remote_data_source_impl.dart'
+    as _i566;
+import '../../features/home/api/data_source/subjects_remote_data_source_impl.dart'
+    as _i290;
+import '../../features/home/data/data_source/exams_remote_data_source.dart'
+    as _i572;
+import '../../features/home/data/data_source/subjects_remote_data_source.dart'
+    as _i460;
+import '../../features/home/data/repo/exams_repo_impl.dart' as _i555;
+import '../../features/home/data/repo/subjects_repo_impl.dart' as _i64;
+import '../../features/home/domain/repo/exams_repo.dart' as _i768;
+import '../../features/home/domain/repo/subjects_repo.dart' as _i715;
+import '../../features/home/domain/usecase/get_exams_usecase.dart' as _i97;
+import '../../features/home/domain/usecase/get_subjects_usecase.dart' as _i1011;
+import '../../features/home/presentation/exams_cubit/exams_view_model.dart'
+    as _i362;
+import '../../features/home/presentation/subjects_cubit/subjects_view_model.dart'
+    as _i263;
 import '../../features/profile_tap/api/api_client/profile_api_client.dart'
     as _i745;
 import '../../features/profile_tap/api/data_srource/remote_datasource/profile_remote_datasource_impl.dart'
@@ -123,8 +158,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i227.TokenService>(
       () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
     );
+    gh.lazySingleton<_i700.ExamResultsLocalDataSource>(
+      () => _i203.ExamResultsLocalDataSourceImpl(
+        gh<_i919.Box<_i166.ExamResultHiveModel>>(),
+      ),
+    );
     gh.singleton<_i815.AuthInterceptor>(
       () => _i815.AuthInterceptor(gh<_i227.TokenService>()),
+    );
+    gh.lazySingleton<_i28.ExamResultsRepo>(
+      () => _i331.ExamResultsRepoImpl(gh<_i700.ExamResultsLocalDataSource>()),
     );
     gh.singleton<_i361.Dio>(
       () => dioModule.dio(
@@ -132,11 +175,23 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i754.LoggerInterceptor>(),
       ),
     );
+    gh.factory<_i583.ExamResultsUsecase>(
+      () => _i583.ExamResultsUsecase(gh<_i28.ExamResultsRepo>()),
+    );
+    gh.factory<_i706.ResultsViewModel>(
+      () => _i706.ResultsViewModel(gh<_i583.ExamResultsUsecase>()),
+    );
     gh.lazySingleton<_i559.ForgetPasswordClient>(
       () => _i559.ForgetPasswordClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i891.ExamQuestionsApiClient>(
       () => _i891.ExamQuestionsApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i834.ExamsApiClient>(
+      () => _i834.ExamsApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i349.SubjectsApiClient>(
+      () => _i349.SubjectsApiClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i745.ProfileApiClient>(
       () => _i745.ProfileApiClient(gh<_i361.Dio>()),
@@ -147,7 +202,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i429.SignUpApiClient>(
       () => _i429.SignUpApiClient(gh<_i361.Dio>()),
     );
-    gh.factory<_i28.SignUpRemoteDataSource>(
+    gh.factory<_i29.SignUpRemoteDataSource>(
       () => _i766.SignUpRemoteDataSourceImpl(
         signUpApiClient: gh<_i429.SignUpApiClient>(),
       ),
@@ -157,6 +212,12 @@ extension GetItInjectableX on _i174.GetIt {
         examQuestionsApiClient: gh<_i891.ExamQuestionsApiClient>(),
       ),
     );
+    gh.factory<_i572.ExamsRemoteDataSource>(
+      () => _i566.ExamsRemoteDataSourceImpl(gh<_i834.ExamsApiClient>()),
+    );
+    gh.factory<_i460.SubjectsRemoteDataSource>(
+      () => _i290.SubjectsRemoteDataSourceImpl(gh<_i349.SubjectsApiClient>()),
+    );
     gh.factory<_i298.ProfileRemoteDataSourceContract>(
       () => _i631.ProfileRemoteDatasourceImpl(gh<_i745.ProfileApiClient>()),
     );
@@ -165,10 +226,16 @@ extension GetItInjectableX on _i174.GetIt {
         forgetPasswordClient: gh<_i559.ForgetPasswordClient>(),
       ),
     );
+    gh.factory<_i768.ExamsRepo>(
+      () => _i555.ExamsRepoImpl(gh<_i572.ExamsRemoteDataSource>()),
+    );
     gh.lazySingleton<_i484.ForgetPasswordRepo>(
       () => _i610.ForgetPasswordRepoImpl(
         remoteDataSource: gh<_i951.ForgetPasswordRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i715.SubjectsRepo>(
+      () => _i64.SubjectsRepoImpl(gh<_i460.SubjectsRemoteDataSource>()),
     );
     gh.factory<_i383.ResetPasswordUsecase>(
       () => _i383.ResetPasswordUsecase(gh<_i484.ForgetPasswordRepo>()),
@@ -180,10 +247,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i871.SignUpRepo>(
       () => _i150.SignUpRepoImpl(
-        remoteDataSource: gh<_i28.SignUpRemoteDataSource>(),
+        remoteDataSource: gh<_i29.SignUpRemoteDataSource>(),
         tokenService: gh<_i227.TokenService>(),
         authInterceptor: gh<_i815.AuthInterceptor>(),
       ),
+    );
+    gh.factory<_i97.GetExamsUsecase>(
+      () => _i97.GetExamsUsecase(gh<_i768.ExamsRepo>()),
     );
     gh.factory<_i305.SignInRepo>(
       () => _i218.SignInRepoImpl(
@@ -215,6 +285,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i619.ResetPasswordViewModel(
         resetPasswordUsecase: gh<_i383.ResetPasswordUsecase>(),
       ),
+    );
+    gh.factory<_i1011.GetSubjectsUsecase>(
+      () => _i1011.GetSubjectsUsecase(subjectsRepo: gh<_i715.SubjectsRepo>()),
     );
     gh.factory<_i930.ForgetPasswordUsecase>(
       () => _i930.ForgetPasswordUsecase(
@@ -250,6 +323,12 @@ extension GetItInjectableX on _i174.GetIt {
         checkAnswersRemoteDataSource: gh<_i475.CheckAnswersRemoteDataSource>(),
       ),
     );
+    gh.factory<_i263.SubjectsViewModel>(
+      () => _i263.SubjectsViewModel(gh<_i1011.GetSubjectsUsecase>()),
+    );
+    gh.factory<_i362.ExamsViewModel>(
+      () => _i362.ExamsViewModel(gh<_i97.GetExamsUsecase>()),
+    );
     gh.factory<_i775.SignUpUsecase>(
       () => _i775.SignUpUsecase(signUpRepo: gh<_i871.SignUpRepo>()),
     );
@@ -274,6 +353,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i334.ExamQuestionsViewModel(
         gh<_i476.ExamQuestionsUsecase>(),
         gh<_i533.CheckAnswersUsecase>(),
+        gh<_i583.ExamResultsUsecase>(),
       ),
     );
     return this;

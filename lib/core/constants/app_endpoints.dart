@@ -12,4 +12,6 @@ abstract class AppEndpoints {
       'Something went wrong. Please try again later.';
   static const String examQuestionsEndpoint = '/api/v1/questions';
   static const String checkAnswersEndpoint = '/api/v1/questions/check';
+  static const String subjectsEndpoint = '/api/v1/subjects';
+  static const String examsEndpoint = '/api/v1/exams';
 }
