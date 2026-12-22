@@ -10,15 +10,21 @@ import 'package:examy_app/features/exam/exam_questions/domain/entities/submitted
 import 'package:examy_app/features/exam/exam_questions/domain/usecase/check_answers_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/usecase/exam_questions_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_state.dart';
+import 'package:examy_app/features/exam/exam_results/domain/usecase/exam_results_usecae.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 
 @Injectable()
 class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
   final ExamQuestionsUsecase examQuestionsUsecase;
   final CheckAnswersUsecase checkAnswersUsecase;
+  final ExamResultsUsecase examResultsUsecase;
 
-  ExamQuestionsViewModel(this.examQuestionsUsecase, this.checkAnswersUsecase)
-    : super(const ExamQuestionsState());
+  ExamQuestionsViewModel(
+    this.examQuestionsUsecase,
+    this.checkAnswersUsecase,
+    this.examResultsUsecase,
+  ) : super(const ExamQuestionsState());
 
   Timer? _timer;
   int _totalSeconds = 0;
@@ -124,6 +130,17 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
     final response = await checkAnswersUsecase.checkAnswers(request);
     switch (response) {
       case SuccessBaseResponse<ExamResultEntity>():
+        try {
+          await examResultsUsecase.saveResult(
+            examId: state.examId,
+            durationMinutes: state.durationMinutes,
+            result: response.data,
+            questions: state.questions,
+          );
+        } catch (e) {
+          debugPrint('Error saving result: $e');
+        }
+
         emit(
           state.copyWith(
             resultState: state.resultState.copyWith(

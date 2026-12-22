@@ -10,4 +10,6 @@ class AppRoutes {
   static const String home = '/home';
   static const String exams = '/exams';
   static const String examStart = '/exam-start';
+  static const String examAnswers = '/exam-answers';
+  static const String results = '/results';
 }

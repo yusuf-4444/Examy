@@ -22,6 +22,9 @@ import 'package:examy_app/features/home/presentation/screens/exams_screen.dart';
 import 'package:examy_app/features/home/presentation/screens/home_screen.dart';
 import 'package:examy_app/features/home/presentation/subjects_cubit/subjects_view_model.dart';
 import 'package:examy_app/splash_screen.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/cubit/results_view_model.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/screens/exam_answers_screen.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/screens/results_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -135,7 +138,23 @@ final GoRouter appRouter = GoRouter(
         return ExamScoreScreen(args: args);
       },
     ),
+
+    GoRoute(
+      path: AppRoutes.examAnswers,
+      name: 'examAnswers',
+      builder: (context, state) =>
+          ExamAnswersScreen(resultKey: state.extra as int?),
+    ),
+    GoRoute(
+      path: AppRoutes.results,
+      name: 'results',
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<ResultsViewModel>()..load(),
+        child: const ResultsScreen(),
+      ),
+    ),
   ],
+
   errorBuilder: (context, state) =>
       Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
 );

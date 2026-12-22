@@ -11,7 +11,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
   await configureDependencies();
-  await _restoreSession();
+  _restoreSession();
+
   runApp(const ExamyApp());
 }
 

@@ -50,6 +50,7 @@ class AppStrings {
   static const String examQuestionsCountText = 'Questions';
   static const String examDurationText = 'Minutes';
   static const String submit = 'Submit';
+
   static const String login = 'Login';
   static const String loginSubtitle =
       'Please enter your email and password to continue';
@@ -96,4 +97,8 @@ class AppStrings {
       'The timer starts as soon as you press Start.';
   static const String instructions4 =
       'The exam is submitted automatically when the time is up.';
+  static const String noResultsYet = 'No results yet';
+  static const String correctedAnswersIn = 'corrected answers in';
+  static const String answers = 'Answers';
+  static const String results = 'Results';
 }

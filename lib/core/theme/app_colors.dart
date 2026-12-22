@@ -13,4 +13,7 @@ class AppColors {
   static const Color lightGrey = Color(0xffCFCFCF);
   static const Color lightBlue = Color(0xffEDEFF3);
   static const Color white = Color(0xffffffff);
+  static const Color correct = Color(0xFF11CE19);
+  static const Color correctBackground = Color(0xFFCAF9CC);
+  static const Color wrongBackground = Color(0xFFF8D2D2);
 }
