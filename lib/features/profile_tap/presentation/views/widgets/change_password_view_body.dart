@@ -1,5 +1,7 @@
+import 'package:examy_app/features/profile_tap/presentation/view_models/profile_cubit/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/constants/ui_strings.dart';
@@ -85,7 +87,7 @@ class _ChangePasswordViewBodyState extends State<ChangePasswordViewBody> {
           }
           if (passwordState.data != null) {
             _showMessage(AppStrings.passwordChangeSuccessMessage);
-            Navigator.of(context).pop();
+            context.pop();
           }
         },
         builder: (context, state) {
@@ -121,8 +123,8 @@ class _ChangePasswordViewBodyState extends State<ChangePasswordViewBody> {
                     ),
                     TextFormField(
                       obscureText: true,
-                      validator: (value) => AppValidators
-                          .validateConfirmPassword(
+                      validator: (value) =>
+                          AppValidators.validateConfirmPassword(
                             value,
                             _newPasswordController.text,
                           ),

@@ -1,30 +1,18 @@
-part of 'profile_cubit.dart';
+import 'package:examy_app/config/base_state/base_state.dart';
+import 'package:examy_app/features/profile_tap/domain/entity/change_pssword_entity.dart';
+import 'package:examy_app/features/profile_tap/domain/entity/profile_entity.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class ProfileState extends Equatable {
-  const ProfileState({
-    this.changePasswordState = const BaseState<ChangePasswordEntity>(),
-    this.userProfileState = const BaseState<ProfileEntity>(),
-    this.updateProfileState = const BaseState<ProfileEntity>(),
-  });
-  final BaseState<ChangePasswordEntity> changePasswordState;
-  final BaseState<ProfileEntity> userProfileState;
-  final BaseState<ProfileEntity> updateProfileState;
-  ProfileState copyWith({
-    BaseState<ChangePasswordEntity>? changePasswordState,
-    BaseState<ProfileEntity>? userProfileState,
-    BaseState<ProfileEntity>? updateProfileState,
-  }) {
-    return ProfileState(
-      changePasswordState: changePasswordState ?? this.changePasswordState,
-      userProfileState: userProfileState ?? this.userProfileState,
-      updateProfileState: updateProfileState ?? this.updateProfileState,
-    );
-  }
+part 'profile_state.freezed.dart';
 
-  @override
-  List<Object> get props => [
-    changePasswordState,
-    userProfileState,
-    updateProfileState,
-  ];
+@freezed
+abstract class ProfileState with _$ProfileState {
+  const factory ProfileState({
+    @Default(BaseState<ChangePasswordEntity>())
+    BaseState<ChangePasswordEntity> changePasswordState,
+    @Default(BaseState<ProfileEntity>())
+    BaseState<ProfileEntity> userProfileState,
+    @Default(BaseState<ProfileEntity>())
+    BaseState<ProfileEntity> updateProfileState,
+  }) = _ProfileState;
 }

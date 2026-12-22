@@ -1,3 +1,4 @@
+import 'package:examy_app/features/profile_tap/presentation/view_models/profile_cubit/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,9 +105,7 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
         if (state.userProfileState.isLoading ||
             (state.userProfileState.data == null &&
                 state.userProfileState.errorMessage == null)) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         } else if (state.userProfileState.errorMessage != null) {
           return Column(
             children: [
@@ -150,10 +149,7 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
                         ),
                         FloatingActionButton.small(
                           onPressed: () {},
-                          child: Icon(
-                            Icons.camera_alt_outlined,
-                            size: 20.h,
-                          ),
+                          child: Icon(Icons.camera_alt_outlined, size: 20.h),
                         ),
                       ],
                     ),

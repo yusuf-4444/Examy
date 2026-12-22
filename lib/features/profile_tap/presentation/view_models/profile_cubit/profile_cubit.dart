@@ -1,6 +1,5 @@
 import 'package:examy_app/config/base_response/base_response.dart';
 import 'package:examy_app/config/base_state/base_state.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -12,8 +11,7 @@ import '../../../domain/use_cases/change_passowrd_usecase.dart';
 import '../../../domain/use_cases/get_user_info_usecase.dart';
 import '../../../domain/use_cases/update_user_info_use_case.dart';
 import 'profile_events.dart';
-
-part 'profile_state.dart';
+import 'profile_state.dart';
 
 @injectable
 class ProfileCubit extends Cubit<ProfileState> {
@@ -42,23 +40,31 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> _changeUserPassword(ChangePasswordDto passwordData) async {
     emit(
       state.copyWith(
-        changePasswordState: const BaseState(isLoading: true),
+        changePasswordState: state.changePasswordState.copyWith(
+          isLoading: true,
+          clearError: true,
+        ),
       ),
     );
-    final response = await _changePassowrdUsecase(
-      passwordData: passwordData,
-    );
+    final response = await _changePassowrdUsecase(passwordData: passwordData);
     switch (response) {
       case SuccessBaseResponse<ChangePasswordEntity>(:final data):
         emit(
           state.copyWith(
-            changePasswordState: BaseState(data: data),
+            changePasswordState: state.changePasswordState.copyWith(
+              data: data,
+              isLoading: false,
+              clearError: true,
+            ),
           ),
         );
       case ErrorBaseResponse<ChangePasswordEntity>(:final errMessage):
         emit(
           state.copyWith(
-            changePasswordState: BaseState(errorMessage: errMessage),
+            changePasswordState: state.changePasswordState.copyWith(
+              errorMessage: errMessage,
+              isLoading: false,
+            ),
           ),
         );
     }
@@ -66,35 +72,45 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> _getUserProfile() async {
     emit(
-      state.copyWith(userProfileState: const BaseState(isLoading: true)),
+      state.copyWith(
+        userProfileState: state.userProfileState.copyWith(
+          isLoading: true,
+          clearError: true,
+        ),
+      ),
     );
     final response = await _getUserInfoUsecase();
     switch (response) {
       case SuccessBaseResponse<ProfileEntity>(:final data):
         initialUserProfile = data.toDto();
-        emit(state.copyWith(userProfileState: BaseState(data: data)));
+        emit(
+          state.copyWith(
+            userProfileState: state.userProfileState.copyWith(
+              data: data,
+              isLoading: false,
+              clearError: true,
+            ),
+          ),
+        );
       case ErrorBaseResponse<ProfileEntity>(:final errMessage):
         emit(
           state.copyWith(
-            userProfileState: BaseState(errorMessage: errMessage),
+            userProfileState: state.userProfileState.copyWith(
+              errorMessage: errMessage,
+              isLoading: false,
+            ),
           ),
         );
     }
   }
 
   Future<void> _changeUserProfile(UserProfileDto userProfileData) async {
-    emit(
-      state.copyWith(updateProfileState: const BaseState(isLoading: true)),
-    );
+    emit(state.copyWith(updateProfileState: const BaseState(isLoading: true)));
     final response = await _updateUserInfoUsecase(userProfileData.toEntity());
     switch (response) {
       case SuccessBaseResponse<ProfileEntity>(:final data):
         initialUserProfile = data.toDto();
-        emit(
-          state.copyWith(
-            updateProfileState: BaseState(data: data),
-          ),
-        );
+        emit(state.copyWith(updateProfileState: BaseState(data: data)));
       case ErrorBaseResponse<ProfileEntity>(:final errMessage):
         emit(
           state.copyWith(
