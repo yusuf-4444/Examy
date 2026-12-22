@@ -1,7 +1,7 @@
-import 'dart:convert';
-
 import 'package:examy_app/config/di/di.dart';
+import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/features/exam/exam_results/data/models/exam_result_hive_model.dart';
+import 'package:examy_app/features/exam/exam_results/data/models/question_result_hive_model.dart';
 import 'package:examy_app/features/exam/exam_results/presentation/widgets/answers_list_widget.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,16 +19,14 @@ class ExamAnswersScreen extends StatelessWidget {
         ? (box.isEmpty ? null : box.values.last)
         : box.get(resultKey);
 
-    final rows = result == null
-        ? <Map<String, dynamic>>[]
-        : (jsonDecode(result.questionJson) as List<dynamic>)
-              .map((row) => row as Map<String, dynamic>)
-              .toList();
+    final List<QuestionResultHiveModel> rows = result?.questionResults ?? [];
 
     return Scaffold(
-      appBar: AppBar(title: Text('Answers', style: textTheme.titleLarge)),
+      appBar: AppBar(
+        title: Text(AppStrings.answers, style: textTheme.titleLarge),
+      ),
       body: rows.isEmpty
-          ? const Center(child: Text('No answers yet'))
+          ? Center(child: Text(AppStrings.noResultsYet))
           : AnswersListWidget(rows: rows),
     );
   }

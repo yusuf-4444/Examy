@@ -1,3 +1,4 @@
+import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/core/theme/app_colors.dart';
 import 'package:examy_app/features/exam/exam_results/data/models/exam_result_hive_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,7 +91,7 @@ class ResultCardWidget extends StatelessWidget {
               ),
               Gap(8.h),
               Text(
-                '${result.correct} corrected answers in '
+                '${result.correct} ${AppStrings.correctedAnswersIn} '
                 '${result.durationMinutes} min.',
                 style: textTheme.bodyMedium?.copyWith(
                   fontSize: 12.sp,

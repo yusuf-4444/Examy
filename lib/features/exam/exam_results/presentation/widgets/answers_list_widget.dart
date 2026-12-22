@@ -1,3 +1,4 @@
+import 'package:examy_app/features/exam/exam_results/data/models/question_result_hive_model.dart';
 import 'package:examy_app/features/exam/exam_results/presentation/widgets/answer_question_card_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 class AnswersListWidget extends StatelessWidget {
   const AnswersListWidget({super.key, required this.rows});
 
-  final List<Map<String, dynamic>> rows;
+  final List<QuestionResultHiveModel> rows;
 
   @override
   Widget build(BuildContext context) {

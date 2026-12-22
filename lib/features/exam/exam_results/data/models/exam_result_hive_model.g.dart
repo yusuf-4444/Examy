@@ -25,7 +25,7 @@ class ExamResultHiveModelAdapter extends TypeAdapter<ExamResultHiveModel> {
       wrong: (fields[5] as num).toInt(),
       percentage: (fields[6] as num).toDouble(),
       createdAt: fields[7] as DateTime,
-      questionJson: fields[8] as String,
+      questionResults: (fields[8] as List).cast<QuestionResultHiveModel>(),
     );
   }
 
@@ -50,7 +50,7 @@ class ExamResultHiveModelAdapter extends TypeAdapter<ExamResultHiveModel> {
       ..writeByte(7)
       ..write(obj.createdAt)
       ..writeByte(8)
-      ..write(obj.questionJson);
+      ..write(obj.questionResults);
   }
 
   @override

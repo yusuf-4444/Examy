@@ -4,15 +4,18 @@
 
 import 'package:hive_ce/hive_ce.dart';
 import 'package:examy_app/features/exam/exam_results/data/models/exam_result_hive_model.dart';
+import 'package:examy_app/features/exam/exam_results/data/models/question_result_hive_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(ExamResultHiveModelAdapter());
+    registerAdapter(QuestionResultHiveModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(ExamResultHiveModelAdapter());
+    registerAdapter(QuestionResultHiveModelAdapter());
   }
 }
