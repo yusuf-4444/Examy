@@ -15,6 +15,7 @@ import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_q
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
 import 'package:examy_app/features/home/domain/entities/subject_entity.dart';
+import 'package:examy_app/features/home/presentation/exams_cubit/exams_intent.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_view_model.dart';
 import 'package:examy_app/features/home/presentation/screens/exam_start_screen.dart';
 import 'package:examy_app/features/home/presentation/screens/exams_screen.dart';
@@ -97,7 +98,7 @@ final GoRouter appRouter = GoRouter(
         return BlocProvider(
           create: (context) {
             final viewModel = getIt<ExamsViewModel>();
-            if (subject != null) viewModel.getExams(subject);
+            if (subject != null) viewModel.handleIntent(LoadExams(subject));
             return viewModel;
           },
           child: const ExamsScreen(),

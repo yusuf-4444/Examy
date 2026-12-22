@@ -1,5 +1,6 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/features/home/domain/entities/subject_entity.dart';
+import 'package:examy_app/features/home/presentation/exams_cubit/exams_intent.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_state.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_view_model.dart';
 
@@ -55,7 +56,9 @@ class ExamsScreen extends StatelessWidget {
                   ),
                   Gap(12.h),
                   TextButton(
-                    onPressed: () => context.read<ExamsViewModel>().retry(),
+                    onPressed: () => context
+                        .read<ExamsViewModel>()
+                        .handleIntent(const RetryExams()),
                     child: const Text(AppStrings.retry),
                   ),
                 ],

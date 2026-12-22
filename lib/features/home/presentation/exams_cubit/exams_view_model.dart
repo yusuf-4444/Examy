@@ -4,6 +4,7 @@ import 'package:examy_app/config/base_state/base_state.dart';
 import 'package:examy_app/features/home/domain/entities/exam_entity.dart';
 import 'package:examy_app/features/home/domain/entities/subject_entity.dart';
 import 'package:examy_app/features/home/domain/usecase/get_exams_usecase.dart';
+import 'package:examy_app/features/home/presentation/exams_cubit/exams_intent.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_state.dart';
 import 'package:injectable/injectable.dart';
 
@@ -12,7 +13,16 @@ class ExamsViewModel extends Cubit<ExamsState> {
   final GetExamsUsecase getExamsUsecase;
   ExamsViewModel(this.getExamsUsecase) : super(const ExamsState());
 
-  Future<void> getExams(SubjectEntity subject) async {
+  Future<void> handleIntent(ExamsIntent intent) async {
+    switch (intent) {
+      case LoadExams(:final subject):
+        await _load(subject);
+      case RetryExams():
+        await _retry();
+    }
+  }
+
+  Future<void> _load(SubjectEntity subject) async {
     emit(
       state.copyWith(
         selectedSubject: subject,
@@ -40,9 +50,9 @@ class ExamsViewModel extends Cubit<ExamsState> {
     }
   }
 
-  Future<void> retry() async {
+  Future<void> _retry() async {
     final subject = state.selectedSubject;
     if (subject == null) return;
-    await getExams(subject);
+    await _load(subject);
   }
 }
