@@ -40,7 +40,7 @@ class ExamQuestionsRepoImpl implements ExamQuestionsRepo {
       return SuccessBaseResponse(
         data: ExamResultEntity(
           correct: 0,
-          wrong: 0,
+          wrong: request.totalQuestions,
           percentage: 0,
           wrongQuestions: [],
           correctQuestions: [],

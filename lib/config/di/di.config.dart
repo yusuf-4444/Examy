@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:hive_ce_flutter/hive_flutter.dart' as _i919;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/forget_password/api/api_client/api_client.dart'
@@ -54,7 +55,7 @@ import '../../features/auth/sign_up/api/api_client/sign_up_api_client.dart'
 import '../../features/auth/sign_up/api/data_source/sign_up_remote_data_source_impl.dart'
     as _i766;
 import '../../features/auth/sign_up/data/data_source/sign_up_remote_data_source.dart'
-    as _i28;
+    as _i29;
 import '../../features/auth/sign_up/data/repo/sign_up_repo_impl.dart' as _i150;
 import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
 import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
@@ -81,6 +82,20 @@ import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase
     as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
+import '../../features/exam/exam_results/data/data_source.dart/exam_results_local_data_source.dart'
+    as _i700;
+import '../../features/exam/exam_results/data/data_source.dart/exam_results_local_data_source_impl.dart'
+    as _i203;
+import '../../features/exam/exam_results/data/models/exam_result_hive_model.dart'
+    as _i166;
+import '../../features/exam/exam_results/data/repo/exam_results_repo_impl.dart'
+    as _i331;
+import '../../features/exam/exam_results/domain/repo/exam_results_repo.dart'
+    as _i28;
+import '../../features/exam/exam_results/domain/usecase/exam_results_usecae.dart'
+    as _i583;
+import '../../features/exam/exam_results/presentation/cubit/results_view_model.dart'
+    as _i706;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
@@ -106,14 +121,28 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i227.TokenService>(
       () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
     );
+    gh.lazySingleton<_i700.ExamResultsLocalDataSource>(
+      () => _i203.ExamResultsLocalDataSourceImpl(
+        gh<_i919.Box<_i166.ExamResultHiveModel>>(),
+      ),
+    );
     gh.singleton<_i815.AuthInterceptor>(
       () => _i815.AuthInterceptor(gh<_i227.TokenService>()),
+    );
+    gh.lazySingleton<_i28.ExamResultsRepo>(
+      () => _i331.ExamResultsRepoImpl(gh<_i700.ExamResultsLocalDataSource>()),
     );
     gh.singleton<_i361.Dio>(
       () => dioModule.dio(
         gh<_i815.AuthInterceptor>(),
         gh<_i754.LoggerInterceptor>(),
       ),
+    );
+    gh.factory<_i583.ExamResultsUsecase>(
+      () => _i583.ExamResultsUsecase(gh<_i28.ExamResultsRepo>()),
+    );
+    gh.factory<_i706.ResultsViewModel>(
+      () => _i706.ResultsViewModel(gh<_i583.ExamResultsUsecase>()),
     );
     gh.lazySingleton<_i559.ForgetPasswordClient>(
       () => _i559.ForgetPasswordClient(gh<_i361.Dio>()),
@@ -127,7 +156,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i429.SignUpApiClient>(
       () => _i429.SignUpApiClient(gh<_i361.Dio>()),
     );
-    gh.factory<_i28.SignUpRemoteDataSource>(
+    gh.factory<_i29.SignUpRemoteDataSource>(
       () => _i766.SignUpRemoteDataSourceImpl(
         signUpApiClient: gh<_i429.SignUpApiClient>(),
       ),
@@ -157,7 +186,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i871.SignUpRepo>(
       () => _i150.SignUpRepoImpl(
-        remoteDataSource: gh<_i28.SignUpRemoteDataSource>(),
+        remoteDataSource: gh<_i29.SignUpRemoteDataSource>(),
         tokenService: gh<_i227.TokenService>(),
         authInterceptor: gh<_i815.AuthInterceptor>(),
       ),
@@ -228,6 +257,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i334.ExamQuestionsViewModel(
         gh<_i476.ExamQuestionsUsecase>(),
         gh<_i533.CheckAnswersUsecase>(),
+        gh<_i583.ExamResultsUsecase>(),
       ),
     );
     return this;

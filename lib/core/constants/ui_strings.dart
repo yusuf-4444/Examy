@@ -51,7 +51,6 @@ class AppStrings {
   static const String examDurationText = 'Minutes';
   static const String submit = 'Submit';
 
-  // Sign in / Sign up
   static const String login = 'Login';
   static const String loginSubtitle =
       'Please enter your email and password to continue';
@@ -72,4 +71,8 @@ class AppStrings {
   static const String rememberMe = 'Remember me';
   static const String dontHaveAccount = "Don't have an account?";
   static const String alreadyHaveAccount = 'Already have an account?';
+  static const String noResultsYet = 'No results yet';
+  static const String correctedAnswersIn = 'corrected answers in';
+  static const String answers = 'Answers';
+  static const String results = 'Results';
 }

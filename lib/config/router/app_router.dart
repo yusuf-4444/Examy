@@ -6,33 +6,25 @@ import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset
 import 'package:examy_app/features/auth/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_code_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_password_screen.dart';
-import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
-import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/screens/sign_in_screen.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/cubit/results_view_model.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/screens/exam_answers_screen.dart';
+import 'package:examy_app/features/exam/exam_results/presentation/screens/results_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '${AppRoutes.examQuestions}/69d980147c82914570305df7',
+  initialLocation: AppRoutes.results,
   debugLogDiagnostics: true,
   routes: [
-    // GoRoute(
-    //   path: '/login',
-    //   name: 'login',
-    //   builder: (context, state) => const LoginScreen(),
-    // ),
-    // GoRoute(
-    //   path: '/',
-    //   name: 'home',
-    //   builder: (context, state) => const HomeScreen(),
-    // ),
-
     GoRoute(
       path: AppRoutes.signIn,
       name: 'signIn',
@@ -103,7 +95,23 @@ final GoRouter appRouter = GoRouter(
         return ExamScoreScreen(args: args);
       },
     ),
+
+    GoRoute(
+      path: AppRoutes.examAnswers,
+      name: 'examAnswers',
+      builder: (context, state) =>
+          ExamAnswersScreen(resultKey: state.extra as int?),
+    ),
+    GoRoute(
+      path: AppRoutes.results,
+      name: 'results',
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<ResultsViewModel>()..load(),
+        child: const ResultsScreen(),
+      ),
+    ),
   ],
+
   errorBuilder: (context, state) =>
       Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
 );

@@ -11,12 +11,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
   await configureDependencies();
-  await _restoreSession();
+  _restoreSession();
+
   runApp(const ExamyApp());
 }
 
-/// Keeps the user signed in after a restart: the token saved by sign in or
-/// sign up is loaded back into the interceptor that attaches it to requests.
 Future<void> _restoreSession() async {
   final token = await getIt<TokenService>().getToken();
   if (token != null && token.isNotEmpty) {
