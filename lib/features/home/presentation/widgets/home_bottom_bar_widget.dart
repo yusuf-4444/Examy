@@ -1,4 +1,5 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeBottomBarWidget extends StatelessWidget {
@@ -11,7 +12,13 @@ class HomeBottomBarWidget extends StatelessWidget {
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: (index) {
-        // navigate to selected index's screen
+        if (index == 0) {
+          context.pushNamed('home');
+        } else if (index == 1) {
+          context.pushNamed('results');
+        } else if (index == 2) {
+          context.pushNamed('profile');
+        }
       },
       destinations: const [
         NavigationDestination(

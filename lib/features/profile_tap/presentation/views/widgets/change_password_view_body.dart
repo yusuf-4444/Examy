@@ -115,7 +115,7 @@ class _ChangePasswordViewBodyState extends State<ChangePasswordViewBody> {
                       obscureText: true,
                       validator: Validators.password,
                       controller: _newPasswordController,
-                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      autovalidateMode: AutovalidateMode.disabled,
                       decoration: const InputDecoration(
                         hintText: AppStrings.newPasswordHint,
                         labelText: AppStrings.newPasswordLabel,

@@ -72,7 +72,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
+            autovalidateMode: AutovalidateMode.disabled,
             child: Column(
               children: [
                 const AuthHeader(
@@ -179,8 +179,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text(AppStrings.signUpSuccess)),
                       );
-                      // TODO: navigate to the home route once it lands in
-                      // this branch.
+                      context.go(AppRoutes.signIn);
                     } else if (s.errorMessage != null) {
                       ScaffoldMessenger.of(
                         context,

@@ -122,54 +122,79 @@ class ExamQuestionsScreen extends StatelessWidget {
             }
             final question = state.currentQuestion;
             final selectedKeys = state.answers[question?.id] ?? {};
-            return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
+            final isLoading = state.resultState.isLoading;
+            return Stack(
+              children: [
+                AbsorbPointer(
+                  absorbing: isLoading,
+                  child: Opacity(
+                    opacity: isLoading ? 0.6 : 1,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Column(
                         children: [
-                          QuestionProgressWidget(
-                            current: state.currentIndex + 1,
-                            total: state.questions.length,
-                          ),
-                          Gap(32.h),
-                          Text(
-                            question?.text ??
-                                AppStrings.selectTheCorrectlyPunctuatedSentence,
-                            style: textTheme.bodyLarge,
-                            textAlign: TextAlign.left,
-                          ),
-                          Gap(24.h),
-                          for (final answer in question?.answers ?? []) ...[
-                            AnswerOptionWidget(
-                              isSelected: selectedKeys.contains(answer.key),
-                              multiple:
-                                  question?.type == QuestionType.multipleChoice,
-                              answer: answer.text,
-                              onTap: () =>
-                                  cubit.selectAnswer(question!.id, answer.key),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  QuestionProgressWidget(
+                                    current: state.currentIndex + 1,
+                                    total: state.questions.length,
+                                  ),
+                                  Gap(32.h),
+                                  Text(
+                                    question?.text ??
+                                        AppStrings
+                                            .selectTheCorrectlyPunctuatedSentence,
+                                    style: textTheme.bodyLarge,
+                                    textAlign: TextAlign.left,
+                                  ),
+                                  Gap(24.h),
+                                  for (final answer
+                                      in question?.answers ?? []) ...[
+                                    AnswerOptionWidget(
+                                      isSelected: selectedKeys.contains(
+                                        answer.key,
+                                      ),
+                                      multiple:
+                                          question?.type ==
+                                          QuestionType.multipleChoice,
+                                      answer: answer.text,
+                                      onTap: () => cubit.selectAnswer(
+                                        question!.id,
+                                        answer.key,
+                                      ),
+                                    ),
+                                    Gap(8.h),
+                                  ],
+                                ],
+                              ),
                             ),
-                            Gap(8.h),
-                          ],
+                          ),
+                          NextAndPreviousQuestionWidget(
+                            isFirst: state.currentIndex == 0,
+                            isLast:
+                                state.currentIndex ==
+                                state.questions.length - 1,
+                            canGoNext: selectedKeys.isNotEmpty,
+                            onPrevious: () => cubit.previousQuestion(),
+                            onNext: () =>
+                                state.currentIndex == state.questions.length - 1
+                                ? cubit.submitExam()
+                                : cubit.nextQuestion(),
+                          ),
+                          Gap(16.h),
                         ],
                       ),
                     ),
                   ),
-                  NextAndPreviousQuestionWidget(
-                    isFirst: state.currentIndex == 0,
-                    isLast: state.currentIndex == state.questions.length - 1,
-                    canGoNext: selectedKeys.isNotEmpty,
-                    onPrevious: () => cubit.previousQuestion(),
-                    onNext: () =>
-                        state.currentIndex == state.questions.length - 1
-                        ? cubit.submitExam()
-                        : cubit.nextQuestion(),
+                ),
+                if (isLoading)
+                  const ColoredBox(
+                    color: Colors.black26,
+                    child: Center(child: CircularProgressIndicator()),
                   ),
-                  Gap(16.h),
-                ],
-              ),
+              ],
             );
           },
         ),

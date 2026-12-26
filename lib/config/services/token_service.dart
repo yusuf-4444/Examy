@@ -9,16 +9,30 @@ class TokenService {
 
   TokenService(this._storage);
 
-  Future<BaseResponse<bool>> saveToken(String token) async {
+  String? _sessionToken;
+
+  Future<BaseResponse<bool>> saveToken(
+    String token, {
+    bool remember = true,
+  }) async {
+    _sessionToken = token;
     try {
-      await _storage.write(key: _tokenKey, value: token);
+      if (remember) {
+        await _storage.write(key: _tokenKey, value: token);
+      } else {
+        await _storage.delete(key: _tokenKey);
+      }
       return SuccessBaseResponse<bool>(data: true);
     } catch (e) {
       return ErrorBaseResponse<bool>(errorObj: e);
     }
   }
 
-  Future<String?> getToken() => _storage.read(key: _tokenKey);
+  Future<String?> getToken() async =>
+      _sessionToken ?? await _storage.read(key: _tokenKey);
 
-  Future<void> deleteToken() => _storage.delete(key: _tokenKey);
+  Future<void> deleteToken() {
+    _sessionToken = null;
+    return _storage.delete(key: _tokenKey);
+  }
 }

@@ -37,11 +37,7 @@ class SignInRepoImpl implements SignInRepo {
 
         _authInterceptor.setToken(token);
 
-        if (entity.rememberMe) {
-          // A storage failure must not turn a successful sign-in into an
-          // error: the token is already active in memory for this session.
-          await _tokenService.saveToken(token);
-        }
+        await _tokenService.saveToken(token, remember: entity.rememberMe);
 
         return SuccessBaseResponse(data: user.toEntity());
       case ErrorBaseResponse(:final errMessage):

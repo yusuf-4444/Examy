@@ -55,7 +55,7 @@ class _SignInScreenState extends State<SignInScreen> {
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
+            autovalidateMode: AutovalidateMode.disabled,
             child: Column(
               children: [
                 const AuthHeader(
@@ -113,7 +113,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                     const Spacer(),
                     TextButton(
-                      onPressed: () => context.push(AppRoutes.forgetPassword),
+                      onPressed: () => context.pushNamed("forgetPassword"),
                       child: const Text(AppStrings.forgetPassword),
                     ),
                   ],
@@ -126,12 +126,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     final s = state.signInState;
                     if (s.data != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(AppStrings.loginSuccess),
-                        ),
+                        const SnackBar(content: Text(AppStrings.loginSuccess)),
                       );
-                      // TODO: navigate to the home route once it lands in
-                      // this branch.
+                      context.go("home");
                     } else if (s.errorMessage != null) {
                       ScaffoldMessenger.of(
                         context,
