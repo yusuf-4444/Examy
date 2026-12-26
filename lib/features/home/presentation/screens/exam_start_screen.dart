@@ -1,5 +1,7 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
+import 'package:examy_app/core/widgets/state_view.dart';
 import 'package:examy_app/features/home/domain/entities/exam_entity.dart';
 import 'package:examy_app/features/home/presentation/widgets/instructions_widget.dart';
 import 'package:examy_app/features/home/presentation/widgets/subject_header_widget.dart';
@@ -20,7 +22,6 @@ class ExamStartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final args =
         GoRouterState.of(context).extra
             as ({ExamEntity exam, String subjectName, String subjectIcon})?;
@@ -28,85 +29,71 @@ class ExamStartScreen extends StatelessWidget {
     if (args == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: Center(
-          child: Text(AppStrings.missingExam, style: textTheme.bodyMedium),
-        ),
+        body: const StateView(title: AppStrings.missingExam),
       );
     }
 
-    final currentArgs = args;
-    final exam = currentArgs.exam;
+    final exam = args.exam;
 
     return Scaffold(
       appBar: AppBar(),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Gap(8.h),
-                    SubjectHeaderWidget(
-                      subjectName: currentArgs.subjectName,
-                      subjectIcon: currentArgs.subjectIcon,
-                      durationMinutes: exam.duration,
-                    ),
-                    Gap(20.h),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(exam.title, style: textTheme.bodyLarge),
+      body: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Gap(4.h),
+                      SubjectHeaderWidget(
+                        subjectName: args.subjectName,
+                        subjectIcon: args.subjectIcon,
+                        durationMinutes: exam.duration,
+                      ),
+                      Gap(20.h),
+                      Divider(height: 1, color: AppColors.rule),
+                      Gap(22.h),
+                      Text(
+                        exam.title,
+                        style: AppText.headline.copyWith(fontSize: 26.sp),
+                      ),
+                      Gap(10.h),
+                      Text(
+                        '${exam.numberOfQuestions} ${AppStrings.examQuestionsCountText}'
+                        '  ·  ${exam.duration} ${AppStrings.examDurationText}',
+                        style: AppText.small.copyWith(
+                          fontSize: 13.sp,
+                          color: AppColors.inkSoft,
                         ),
-                        Gap(8.w),
-                        Container(
-                          width: 1,
-                          height: 18.h,
-                          color: AppColors.lightGrey,
-                        ),
-                        Gap(8.w),
-                        Text(
-                          '${exam.numberOfQuestions} ${AppStrings.question}',
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: AppColors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Gap(16.h),
-                    const Divider(height: 1, color: AppColors.lightGrey),
-                    Gap(20.h),
-                    const InstructionsWidget(items: _instructions),
-                  ],
-                ),
-              ),
-            ),
-            Gap(16.h),
-            SizedBox(
-              width: double.infinity,
-              height: 52.h,
-              child: ElevatedButton(
-                onPressed: () => context.pushNamed(
-                  'examQuestions',
-                  pathParameters: {'examId': exam.id},
-                  extra: exam.duration,
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: AppColors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26.r),
+                      ),
+                      Gap(28.h),
+                      const InstructionsWidget(items: _instructions),
+                      Gap(8.h),
+                    ],
                   ),
                 ),
-                child: const Text(AppStrings.start),
               ),
-            ),
-            Gap(16.h),
-          ],
+              Gap(12.h),
+              SizedBox(
+                width: double.infinity,
+                height: 52.h,
+                child: ElevatedButton(
+                  onPressed: () => context.pushNamed(
+                    'examQuestions',
+                    pathParameters: {'examId': exam.id},
+                    extra: exam.duration,
+                  ),
+                  child: const Text(AppStrings.start),
+                ),
+              ),
+              Gap(16.h),
+            ],
+          ),
         ),
       ),
     );

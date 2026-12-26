@@ -1,5 +1,6 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
 import 'package:examy_app/features/exam/exam_results/data/models/exam_result_hive_model.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -17,85 +18,66 @@ class ResultCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final questionCount = result.correct + result.wrong;
 
     return Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(12.r),
-      elevation: 2,
+      color: AppColors.paperRaised,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        side: const BorderSide(color: AppColors.ruleSoft),
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12.r),
         child: Padding(
-          padding: EdgeInsets.all(12.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: EdgeInsets.all(16.w),
+          child: Row(
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 44.w,
-                    height: 44.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.lightBlue,
-                      borderRadius: BorderRadius.circular(10.r),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (result.subjectName.isNotEmpty) ...[
+                      Text(
+                        result.subjectName.toUpperCase(),
+                        style: AppText.label.copyWith(fontSize: 10.sp),
+                      ),
+                      Gap(6.h),
+                    ],
+                    Text(
+                      result.examTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body.copyWith(
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                      ),
                     ),
-                    child: Icon(
-                      Icons.assignment_outlined,
-                      size: 22.sp,
-                      color: AppColors.primary,
+                    Gap(6.h),
+                    Text(
+                      '$questionCount ${AppStrings.examQuestionsCountText}'
+                      '  ·  ${result.durationMinutes} ${AppStrings.examDurationText}',
+                      style: AppText.small.copyWith(
+                        fontSize: 12.sp,
+                        color: AppColors.inkFaint,
+                      ),
                     ),
-                  ),
-                  Gap(12.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (result.subjectName.isNotEmpty)
-                          Text(
-                            result.subjectName,
-                            style: textTheme.bodyMedium?.copyWith(
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        Gap(2.h),
-                        Text(
-                          result.examTitle,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Gap(4.h),
-                        Text(
-                          '$questionCount Question',
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontSize: 12.sp,
-                            color: AppColors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    '${result.durationMinutes} Minutes',
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontSize: 12.sp,
-                      color: AppColors.grey,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              Gap(8.h),
-              Text(
-                '${result.correct} ${AppStrings.correctedAnswersIn} '
-                '${result.durationMinutes} min.',
-                style: textTheme.bodyMedium?.copyWith(
-                  fontSize: 12.sp,
-                  color: AppColors.primary,
+              Gap(14.w),
+              Container(
+                width: 52.r,
+                height: 52.r,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.ink, width: 1.2),
+                ),
+                child: Text(
+                  '${result.percentage.round()}%',
+                  style: AppText.title.copyWith(fontSize: 15.sp),
                 ),
               ),
             ],

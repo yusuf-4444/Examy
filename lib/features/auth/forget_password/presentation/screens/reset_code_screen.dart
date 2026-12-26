@@ -1,5 +1,6 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset_code_cubit/reset_code_event.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset_code_cubit/reset_code_state.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset_code_cubit/reset_code_view_model.dart';
@@ -44,28 +45,45 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final digit = AppText.mono.copyWith(
+      fontSize: 22.sp,
+      fontWeight: FontWeight.w500,
+      color: AppColors.ink,
+    );
 
     final defaultPinTheme = PinTheme(
-      width: 64.w,
-      height: 64.h,
-      textStyle: Theme.of(context).textTheme.titleLarge,
+      width: 62.w,
+      height: 66.h,
+      textStyle: digit,
       decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(12.r),
+        color: AppColors.paperRaised,
+        borderRadius: BorderRadius.circular(6.r),
+        border: Border.all(color: AppColors.rule),
       ),
     );
-    final errorPinTheme = defaultPinTheme.copyDecorationWith(
-      color: Colors.transparent,
-      border: Border.all(color: colors.error),
+
+    final focusedPinTheme = defaultPinTheme.copyDecorationWith(
+      border: Border.all(color: AppColors.ink, width: 1.6),
+      borderRadius: BorderRadius.circular(6.r),
+    );
+
+    final errorPinTheme = defaultPinTheme.copyWith(
+      textStyle: digit.copyWith(color: AppColors.wrong),
+      decoration: BoxDecoration(
+        color: AppColors.wrongTint,
+        borderRadius: BorderRadius.circular(6.r),
+        border: Border.all(color: AppColors.wrong),
+      ),
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.password)),
+      appBar: AppBar(),
       body: SafeArea(
+        top: false,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const AuthHeader(
                 title: AppStrings.emailVerification,
@@ -102,50 +120,48 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                     controller: _pinController,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     defaultPinTheme: defaultPinTheme,
+                    focusedPinTheme: focusedPinTheme,
+                    submittedPinTheme: focusedPinTheme,
                     errorPinTheme: errorPinTheme,
                     forceErrorState: isError,
                     errorText: AppStrings.invalidCode,
                     errorBuilder: (errorText, pin) => Padding(
-                      padding: EdgeInsets.only(top: 8.h),
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.error_outline,
-                              size: 14.sp,
-                              color: colors.error,
+                      padding: EdgeInsets.only(top: 10.h),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            size: 14.sp,
+                            color: AppColors.wrong,
+                          ),
+                          Gap(6.w),
+                          Text(
+                            errorText ?? '',
+                            style: AppText.small.copyWith(
+                              fontSize: 12.sp,
+                              color: AppColors.wrong,
                             ),
-                            Gap(4.w),
-                            Text(
-                              errorText ?? '',
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: colors.error,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-
                     onChanged: (_) {
                       if (isError) {
                         context.read<ResetCodeViewModel>().reset();
                       }
                     },
-
                     onCompleted: _verify,
                   );
                 },
               ),
-              Gap(24.h),
+              Gap(28.h),
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(AppStrings.didntReceiveCode),
-                  Gap(4.w),
+                  Text(
+                    AppStrings.didntReceiveCode,
+                    style: AppText.small.copyWith(fontSize: 13.sp),
+                  ),
+                  Gap(6.w),
                   BlocConsumer<ResetCodeViewModel, ResetCodeState>(
                     listenWhen: (previous, current) =>
                         previous.resendCodeState != current.resendCodeState,
@@ -165,22 +181,24 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                       final isLoading = state.resendCodeState.isLoading;
 
                       return isLoading
-                          ? const Center(
-                              child: SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
+                          ? SizedBox(
+                              width: 16.h,
+                              height: 16.h,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.ink,
                               ),
                             )
-                          : InkWell(
-                              onTap: _resend,
+                          : TextButton(
+                              onPressed: _resend,
                               child: Text(
                                 AppStrings.resend,
-                                style: TextStyle(
-                                  color: colors.primary,
+                                style: AppText.small.copyWith(
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.ink,
                                   decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.inkFaint,
                                 ),
                               ),
                             );

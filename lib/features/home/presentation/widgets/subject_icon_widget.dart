@@ -12,7 +12,7 @@ class SubjectIconWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final side = size.w;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(8.r),
+      borderRadius: BorderRadius.circular(6.r),
       child: SizedBox(
         width: side,
         height: side,
@@ -29,11 +29,11 @@ class SubjectIconWidget extends StatelessWidget {
 
   Widget _fallback() {
     return ColoredBox(
-      color: AppColors.white,
+      color: AppColors.paperTint,
       child: Icon(
         Icons.menu_book_outlined,
-        size: size.sp / 2,
-        color: AppColors.primary,
+        size: size.sp / 2.2,
+        color: AppColors.ink,
       ),
     );
   }

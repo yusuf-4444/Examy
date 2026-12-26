@@ -1,3 +1,4 @@
+import 'package:examy_app/features/auth/logout/presentation/cubit/logout_cubit/logout_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +12,17 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
-      body: BlocProvider(
-        create: (context) => getIt<ProfileCubit>()..doIntent(LoadUserProfile()),
-        child: const ProfileViewBody(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              getIt<ProfileCubit>()..doIntent(LoadUserProfile()),
+        ),
+        BlocProvider(create: (context) => getIt<LogoutViewModel>()),
+      ],
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Profile')),
+        body: const ProfileViewBody(),
       ),
     );
   }

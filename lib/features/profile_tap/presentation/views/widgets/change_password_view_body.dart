@@ -1,6 +1,9 @@
+import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/widgets/section_label.dart';
 import 'package:examy_app/features/profile_tap/presentation/view_models/profile_cubit/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,85 +79,85 @@ class _ChangePasswordViewBodyState extends State<ChangePasswordViewBody> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: BlocConsumer<ProfileCubit, ProfileState>(
-        listenWhen: (previous, current) =>
-            previous.changePasswordState != current.changePasswordState,
-        listener: (context, state) {
-          final passwordState = state.changePasswordState;
-          if (passwordState.errorMessage != null) {
-            _showMessage(passwordState.errorMessage!);
-          }
-          if (passwordState.data != null) {
-            _showMessage(AppStrings.passwordChangeSuccessMessage);
-            context.pop();
-          }
-        },
-        builder: (context, state) {
-          final isLoading = state.changePasswordState.isLoading;
-          return Form(
+    return BlocConsumer<ProfileCubit, ProfileState>(
+      listenWhen: (previous, current) =>
+          previous.changePasswordState != current.changePasswordState,
+      listener: (context, state) {
+        final passwordState = state.changePasswordState;
+        if (passwordState.errorMessage != null) {
+          _showMessage(passwordState.errorMessage!);
+        }
+        if (passwordState.data != null) {
+          _showMessage(AppStrings.passwordChangeSuccessMessage);
+          context.pop();
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state.changePasswordState.isLoading;
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
+          child: Form(
             onChanged: _hasPressedButton ? _validateChangePasswordForm : null,
             key: _formKey,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Padding(
-                padding: EdgeInsets.only(top: 16.h),
-                child: Column(
-                  spacing: 24.h,
-                  children: [
-                    TextFormField(
-                      obscureText: true,
-                      controller: _currentPasswordController,
-                      validator: AppValidators.validateRequired,
-                      decoration: const InputDecoration(
-                        hintText: AppStrings.currentPasswordHint,
-                        labelText: AppStrings.currentPasswordLabel,
-                      ),
-                    ),
-                    TextFormField(
-                      obscureText: true,
-                      validator: Validators.password,
-                      controller: _newPasswordController,
-                      autovalidateMode: AutovalidateMode.disabled,
-                      decoration: const InputDecoration(
-                        hintText: AppStrings.newPasswordHint,
-                        labelText: AppStrings.newPasswordLabel,
-                      ),
-                    ),
-                    TextFormField(
-                      obscureText: true,
-                      validator: (value) =>
-                          AppValidators.validateConfirmPassword(
-                            value,
-                            _newPasswordController.text,
-                          ),
-                      controller: _confirmPasswordController,
-                      decoration: const InputDecoration(
-                        hintText: AppStrings.confirmNewPasswordHint,
-                        labelText: AppStrings.confirmNewPasswordLabel,
-                      ),
-                    ),
-                    ElevatedButton(
-                      onPressed: _isButtonEnabled && !isLoading
-                          ? _submitUpdate
-                          : null,
-                      child: isLoading
-                          ? SizedBox(
-                              height: 20.h,
-                              width: 20.h,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Text(AppStrings.update),
-                    ),
-                  ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SectionLabel('Passwords'),
+                Gap(20.h),
+                TextFormField(
+                  obscureText: true,
+                  controller: _currentPasswordController,
+                  validator: AppValidators.validateRequired,
+                  decoration: const InputDecoration(
+                    hintText: AppStrings.currentPasswordHint,
+                    labelText: AppStrings.currentPasswordLabel,
+                  ),
                 ),
-              ),
+                Gap(18.h),
+                TextFormField(
+                  obscureText: true,
+                  validator: Validators.password,
+                  controller: _newPasswordController,
+                  autovalidateMode: AutovalidateMode.disabled,
+                  decoration: const InputDecoration(
+                    hintText: AppStrings.newPasswordHint,
+                    labelText: AppStrings.newPasswordLabel,
+                  ),
+                ),
+                Gap(18.h),
+                TextFormField(
+                  obscureText: true,
+                  validator: (value) => AppValidators.validateConfirmPassword(
+                    value,
+                    _newPasswordController.text,
+                  ),
+                  controller: _confirmPasswordController,
+                  decoration: const InputDecoration(
+                    hintText: AppStrings.confirmNewPasswordHint,
+                    labelText: AppStrings.confirmNewPasswordLabel,
+                  ),
+                ),
+                Gap(28.h),
+                ElevatedButton(
+                  onPressed: _isButtonEnabled && !isLoading
+                      ? _submitUpdate
+                      : null,
+                  child: isLoading
+                      ? SizedBox(
+                          height: 18.h,
+                          width: 18.h,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.paper,
+                          ),
+                        )
+                      : const Text(AppStrings.update),
+                ),
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

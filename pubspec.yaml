@@ -45,3 +45,27 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  fonts:
+    - family: Newsreader
+      fonts:
+        - asset: assets/fonts/Newsreader-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Newsreader-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Newsreader-SemiBold.ttf
+          weight: 700
+    - family: PlexSans
+      fonts:
+        - asset: assets/fonts/PlexSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlexSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlexSans-SemiBold.ttf
+          weight: 700
+    - family: PlexMono
+      fonts:
+        - asset: assets/fonts/PlexMono-Medium.ttf
+          weight: 500

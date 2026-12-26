@@ -1,5 +1,7 @@
 import 'package:examy_app/config/router/app_routes.dart';
 import 'package:examy_app/core/constants/ui_strings.dart';
+import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
 import 'package:examy_app/core/validators/app_validators.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/widgets/auth_header.dart';
 import 'package:examy_app/features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_event.dart';
@@ -47,16 +49,15 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
             autovalidateMode: AutovalidateMode.disabled,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const AuthHeader(
                   title: AppStrings.login,
@@ -65,13 +66,14 @@ class _SignInScreenState extends State<SignInScreen> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
                   validator: Validators.email,
                   decoration: const InputDecoration(
                     labelText: AppStrings.email,
                     hintText: AppStrings.enterYourEmail,
                   ),
                 ),
-                Gap(24.h),
+                Gap(18.h),
                 TextFormField(
                   controller: _passwordController,
                   obscureText: !_isPasswordVisible,
@@ -80,10 +82,12 @@ class _SignInScreenState extends State<SignInScreen> {
                     labelText: AppStrings.password,
                     hintText: AppStrings.enterYourPassword,
                     suffixIcon: IconButton(
+                      iconSize: 20.sp,
+                      color: AppColors.inkSoft,
                       icon: Icon(
                         _isPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
                       ),
                       onPressed: () {
                         setState(() {
@@ -93,32 +97,39 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                   ),
                 ),
-                Gap(8.h),
+                Gap(10.h),
                 Row(
                   children: [
                     Checkbox(
                       value: _rememberMe,
-                      visualDensity: VisualDensity.compact,
                       onChanged: (value) {
                         setState(() {
                           _rememberMe = value ?? false;
                         });
                       },
                     ),
-                    Flexible(
-                      child: Text(
-                        AppStrings.rememberMe,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
+                    Gap(8.w),
+                    Text(
+                      AppStrings.rememberMe,
+                      style: AppText.small.copyWith(fontSize: 13.sp),
                     ),
                     const Spacer(),
                     TextButton(
-                      onPressed: () => context.pushNamed("forgetPassword"),
-                      child: const Text(AppStrings.forgetPassword),
+                      onPressed: () => context.pushNamed('forgetPassword'),
+                      child: Text(
+                        AppStrings.forgetPassword,
+                        style: AppText.small.copyWith(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.inkFaint,
+                        ),
+                      ),
                     ),
                   ],
                 ),
-                Gap(32.h),
+                Gap(28.h),
                 BlocConsumer<SignInViewModel, SignInState>(
                   listenWhen: (previous, current) =>
                       previous.signInState != current.signInState,
@@ -141,30 +152,36 @@ class _SignInScreenState extends State<SignInScreen> {
                       onPressed: isLoading ? null : _onLogin,
                       child: isLoading
                           ? SizedBox(
-                              height: 20.h,
-                              width: 20.h,
-                              child: const CircularProgressIndicator(
+                              height: 18.h,
+                              width: 18.h,
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.paper,
                               ),
                             )
                           : const Text(AppStrings.login),
                     );
                   },
                 ),
-                Gap(16.h),
+                Gap(26.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(AppStrings.dontHaveAccount),
-                    Gap(4.w),
-                    InkWell(
-                      onTap: () => context.push(AppRoutes.signUp),
+                    Text(
+                      AppStrings.dontHaveAccount,
+                      style: AppText.small.copyWith(fontSize: 13.sp),
+                    ),
+                    Gap(6.w),
+                    TextButton(
+                      onPressed: () => context.push(AppRoutes.signUp),
                       child: Text(
                         AppStrings.signUp,
-                        style: TextStyle(
-                          color: primary,
+                        style: AppText.small.copyWith(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
                           decoration: TextDecoration.underline,
+                          decorationColor: AppColors.inkFaint,
                         ),
                       ),
                     ),

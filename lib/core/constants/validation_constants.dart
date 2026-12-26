@@ -25,4 +25,3 @@ abstract class ValidationConstants {
   static const String invalidPhoneNumber =
       'Please enter a valid Egyptian phone number';
 }
-

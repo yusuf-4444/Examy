@@ -1,5 +1,5 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
-import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
 import 'package:examy_app/features/home/presentation/widgets/subject_icon_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -19,16 +19,27 @@ class SubjectHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     return Row(
       children: [
-        SubjectIconWidget(icon: subjectIcon, size: 48),
+        SubjectIconWidget(icon: subjectIcon, size: 42),
         Gap(12.w),
-        Expanded(child: Text(subjectName, style: textTheme.titleLarge)),
-        Gap(8.w),
-        Text(
-          '$durationMinutes ${AppStrings.examDurationText}',
-          style: textTheme.bodyMedium?.copyWith(color: AppColors.blue),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                subjectName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.title.copyWith(fontSize: 19.sp),
+              ),
+              Gap(4.h),
+              Text(
+                '$durationMinutes ${AppStrings.examDurationText}'.toUpperCase(),
+                style: AppText.label.copyWith(fontSize: 10.sp),
+              ),
+            ],
+          ),
         ),
       ],
     );

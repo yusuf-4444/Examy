@@ -101,6 +101,15 @@ class AppStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';
   static const String profile = 'Profile';
+  static const String session = 'Session';
+  static const String logOut = 'Log out';
+  static const String logOutTitle = 'Log out of this device?';
+  static const String logOutMessage =
+      'You will need your email and password to sign back in. Your saved results stay on this device.';
+  static const String signedInAs = 'Signed in as';
+  static const String sessionExpired =
+      'Your session expired. Please sign in again.';
+  static const String cancel = 'Cancel';
   static const String retry = 'Retry';
   static const String examsTitle = 'Exams';
   static const String instructions1 =

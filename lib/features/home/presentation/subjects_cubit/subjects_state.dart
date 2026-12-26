@@ -15,5 +15,4 @@ abstract class SubjectsState with _$SubjectsState {
   }) = _SubjectsState;
 
   List<SubjectEntity> get subjects => subjectsState.data ?? [];
-
 }

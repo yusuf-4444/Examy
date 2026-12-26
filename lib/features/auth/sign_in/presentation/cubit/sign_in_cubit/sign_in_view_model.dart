@@ -21,11 +21,7 @@ class SignInViewModel extends Cubit<SignInState> {
     }
   }
 
-  Future<void> _signIn(
-    String email,
-    String password,
-    bool rememberMe,
-  ) async {
+  Future<void> _signIn(String email, String password, bool rememberMe) async {
     emit(
       state.copyWith(
         signInState: const BaseState<AuthUserEntity>(isLoading: true),

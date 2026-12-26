@@ -1,4 +1,5 @@
 import 'package:examy_app/config/router/app_router.dart';
+import 'package:examy_app/config/router/session_expiry_listener.dart';
 import 'package:examy_app/core/theme/main_theme.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +21,8 @@ class ExamyApp extends StatelessWidget {
           darkTheme: AppTheme.dark as ThemeData?,
           themeMode: ThemeMode.light,
           routerConfig: appRouter,
+          builder: (context, child) =>
+              SessionExpiryListener(child: child ?? const SizedBox.shrink()),
         );
       },
     );

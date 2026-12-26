@@ -6,6 +6,5 @@ import 'package:examy_app/features/auth/forget_password/domain/entities/reset_pa
 abstract interface class ForgetPasswordRepo {
   Future<BaseResponse<void>> forgetPassword(ForgetPasswordEntity entity);
   Future<BaseResponse<void>> verifyResetCode(ResetCodeEntity code);
-    Future<BaseResponse<void>> resetPassword(ResetPasswordEntity entity);
-
+  Future<BaseResponse<void>> resetPassword(ResetPasswordEntity entity);
 }

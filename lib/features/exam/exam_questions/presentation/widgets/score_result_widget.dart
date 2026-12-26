@@ -1,3 +1,4 @@
+import 'package:examy_app/core/theme/app_typography.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,28 +16,13 @@ class ScoreResultWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(
-          child: Text(
-            label,
-            style: textTheme.bodyLarge?.copyWith(color: color),
-          ),
-        ),
-        Container(
-          width: 28.r,
-          height: 28.r,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: color),
-          ),
-          child: Text(
-            '$value',
-            style: textTheme.bodyMedium?.copyWith(color: color),
-          ),
+        Expanded(child: Text(label.toUpperCase(), style: AppText.label)),
+        Text(
+          value.toString().padLeft(2, '0'),
+          style: AppText.mono.copyWith(fontSize: 18.sp, color: color),
         ),
       ],
     );

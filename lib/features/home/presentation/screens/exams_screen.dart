@@ -1,13 +1,14 @@
 import 'package:examy_app/core/constants/ui_strings.dart';
+import 'package:examy_app/core/theme/app_colors.dart';
+import 'package:examy_app/core/theme/app_typography.dart';
+import 'package:examy_app/core/widgets/state_view.dart';
 import 'package:examy_app/features/home/domain/entities/subject_entity.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_intent.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_state.dart';
 import 'package:examy_app/features/home/presentation/exams_cubit/exams_view_model.dart';
-
 import 'package:examy_app/features/home/presentation/widgets/exam_group_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,17 +17,12 @@ class ExamsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final subject = GoRouterState.of(context).extra as SubjectEntity?;
 
     if (subject == null) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(AppStrings.examsTitle, style: textTheme.titleLarge),
-        ),
-        body: Center(
-          child: Text(AppStrings.missingSubject, style: textTheme.bodyMedium),
-        ),
+        appBar: AppBar(),
+        body: const StateView(title: AppStrings.missingSubject),
       );
     }
 
@@ -34,42 +30,40 @@ class ExamsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(currentSubject.name, style: textTheme.titleLarge),
+        title: Text(
+          currentSubject.name,
+          style: AppText.title.copyWith(fontSize: 19.sp),
+        ),
       ),
       body: BlocBuilder<ExamsViewModel, ExamsState>(
         builder: (context, state) {
           final examsState = state.examsState;
 
           if (examsState.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: SizedBox(
+                width: 22.w,
+                height: 22.w,
+                child: const CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.ink,
+                ),
+              ),
+            );
           }
 
           if (examsState.errorMessage != null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    examsState.errorMessage!,
-                    style: textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  Gap(12.h),
-                  TextButton(
-                    onPressed: () => context
-                        .read<ExamsViewModel>()
-                        .handleIntent(const RetryExams()),
-                    child: const Text(AppStrings.retry),
-                  ),
-                ],
+            return StateView(
+              title: examsState.errorMessage!,
+              actionLabel: AppStrings.retry,
+              onAction: () => context.read<ExamsViewModel>().handleIntent(
+                const RetryExams(),
               ),
             );
           }
 
           if (state.exams.isEmpty) {
-            return Center(
-              child: Text(AppStrings.noExams, style: textTheme.bodyMedium),
-            );
+            return const StateView(title: AppStrings.noExams);
           }
 
           final subjectName = state.subjectName.isEmpty
@@ -77,10 +71,9 @@ class ExamsScreen extends StatelessWidget {
               : state.subjectName;
 
           return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
             child: ExamGroupWidget(
               subjectName: subjectName,
-              subjectIcon: currentSubject.icon,
               exams: state.exams,
               onExamTap: (exam) => context.pushNamed(
                 'examStart',

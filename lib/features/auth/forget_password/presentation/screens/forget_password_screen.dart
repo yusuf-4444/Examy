@@ -1,5 +1,6 @@
 import 'package:examy_app/config/router/app_routes.dart';
 import 'package:examy_app/core/constants/ui_strings.dart';
+import 'package:examy_app/core/theme/app_colors.dart';
 import 'package:examy_app/core/validators/app_validators.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/forget_password_cubit/forget_password_event.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/forget_password_cubit/forget_password_state.dart';
@@ -38,14 +39,16 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.password)),
+      appBar: AppBar(),
       body: SafeArea(
+        top: false,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
             autovalidateMode: AutovalidateMode.disabled,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const AuthHeader(
                   title: AppStrings.forgetPassword,
@@ -61,7 +64,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     hintText: AppStrings.enterYourEmail,
                   ),
                 ),
-                Gap(48.h),
+                Gap(36.h),
                 BlocConsumer<ForgetPasswordViewModel, ForgetPasswordState>(
                   listenWhen: (previous, current) =>
                       previous.forgetPasswordState !=
@@ -93,11 +96,11 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           : null,
                       child: isLoading
                           ? SizedBox(
-                              height: 20.h,
-                              width: 20.h,
-                              child: const CircularProgressIndicator(
+                              height: 18.h,
+                              width: 18.h,
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.paper,
                               ),
                             )
                           : const Text(AppStrings.continuee),

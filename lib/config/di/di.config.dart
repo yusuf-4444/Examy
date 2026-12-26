@@ -38,6 +38,17 @@ import '../../features/auth/forget_password/presentation/cubit/reset_code_cubit/
     as _i425;
 import '../../features/auth/forget_password/presentation/cubit/reset_password_cubit/reset_password_view_model.dart'
     as _i619;
+import '../../features/auth/logout/api/api_client/logout_api_client.dart'
+    as _i303;
+import '../../features/auth/logout/api/data_source/logout_remote_data_source_impl.dart'
+    as _i859;
+import '../../features/auth/logout/data/data_source/logout_remote_data_source.dart'
+    as _i513;
+import '../../features/auth/logout/data/repo/logout_repo_impl.dart' as _i541;
+import '../../features/auth/logout/domain/repo/logout_repo.dart' as _i329;
+import '../../features/auth/logout/domain/usecase/logout_usecase.dart' as _i78;
+import '../../features/auth/logout/presentation/cubit/logout_cubit/logout_view_model.dart'
+    as _i801;
 import '../../features/auth/sign_in/api/api_client/sign_in_api_client.dart'
     as _i37;
 import '../../features/auth/sign_in/api/data_source/sign_in_remote_data_source_impl.dart'
@@ -158,13 +169,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i227.TokenService>(
       () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
     );
+    gh.singleton<_i815.AuthInterceptor>(
+      () => _i815.AuthInterceptor(
+        gh<_i227.TokenService>(),
+        gh<_i118.SessionManager>(),
+      ),
+    );
     gh.lazySingleton<_i700.ExamResultsLocalDataSource>(
       () => _i203.ExamResultsLocalDataSourceImpl(
         gh<_i919.Box<_i166.ExamResultHiveModel>>(),
       ),
-    );
-    gh.singleton<_i815.AuthInterceptor>(
-      () => _i815.AuthInterceptor(gh<_i227.TokenService>()),
     );
     gh.lazySingleton<_i28.ExamResultsRepo>(
       () => _i331.ExamResultsRepoImpl(gh<_i700.ExamResultsLocalDataSource>()),
@@ -183,6 +197,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i559.ForgetPasswordClient>(
       () => _i559.ForgetPasswordClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i303.LogoutApiClient>(
+      () => _i303.LogoutApiClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i891.ExamQuestionsApiClient>(
       () => _i891.ExamQuestionsApiClient(gh<_i361.Dio>()),
@@ -218,6 +235,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i460.SubjectsRemoteDataSource>(
       () => _i290.SubjectsRemoteDataSourceImpl(gh<_i349.SubjectsApiClient>()),
     );
+    gh.factory<_i513.LogoutRemoteDataSource>(
+      () => _i859.LogoutRemoteDataSourceImpl(gh<_i303.LogoutApiClient>()),
+    );
     gh.factory<_i298.ProfileRemoteDataSourceContract>(
       () => _i631.ProfileRemoteDatasourceImpl(gh<_i745.ProfileApiClient>()),
     );
@@ -226,8 +246,18 @@ extension GetItInjectableX on _i174.GetIt {
         forgetPasswordClient: gh<_i559.ForgetPasswordClient>(),
       ),
     );
+    gh.factory<_i329.LogoutRepo>(
+      () => _i541.LogoutRepoImpl(
+        gh<_i513.LogoutRemoteDataSource>(),
+        gh<_i227.TokenService>(),
+        gh<_i815.AuthInterceptor>(),
+      ),
+    );
     gh.factory<_i768.ExamsRepo>(
       () => _i555.ExamsRepoImpl(gh<_i572.ExamsRemoteDataSource>()),
+    );
+    gh.factory<_i78.LogoutUsecase>(
+      () => _i78.LogoutUsecase(gh<_i329.LogoutRepo>()),
     );
     gh.lazySingleton<_i484.ForgetPasswordRepo>(
       () => _i610.ForgetPasswordRepoImpl(
@@ -285,6 +315,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i619.ResetPasswordViewModel(
         resetPasswordUsecase: gh<_i383.ResetPasswordUsecase>(),
       ),
+    );
+    gh.factory<_i801.LogoutViewModel>(
+      () => _i801.LogoutViewModel(gh<_i78.LogoutUsecase>()),
     );
     gh.factory<_i1011.GetSubjectsUsecase>(
       () => _i1011.GetSubjectsUsecase(subjectsRepo: gh<_i715.SubjectsRepo>()),

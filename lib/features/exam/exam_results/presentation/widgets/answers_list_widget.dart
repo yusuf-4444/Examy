@@ -11,11 +11,11 @@ class AnswersListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
       itemCount: rows.length,
       itemBuilder: (context, index) => Padding(
         padding: EdgeInsets.only(bottom: 12.h),
-        child: AnswerQuestionCardWidget(row: rows[index]),
+        child: AnswerQuestionCardWidget(row: rows[index], index: index + 1),
       ),
     );
   }
